@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light" data-skin="zeszyt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BizCalc PL – kalkulatory finansowe i podatkowe na lekcje Biznesu i zarządzania">
+  <title>BizCalc PL</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Czcionki: online z Google Fonts; offline działają zamienniki systemowe (patrz css/fonts.css i README) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Archivo:wght@500;600;700;800&family=Space+Mono:wght@400;700&family=VT323&display=swap">
+
+  <!-- Kolejność: czcionki lokalne → tokeny skórek → baza → komponenty → kalkulatory → dekoracje skórek -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/calculator.css">
+  <link rel="stylesheet" href="css/skins/zeszyt.css">
+  <link rel="stylesheet" href="css/skins/kasa.css">
+
+  <!-- Motyw i skórka ustawiane przed renderem (bez mignięcia) -->
+  <script>
+    (function () {
+      try {
+        var d = document.documentElement;
+        var t = localStorage.getItem('bizcalc.theme');
+        if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-theme', t);
+        var s = localStorage.getItem('bizcalc.skin');
+        if (s === 'kasa' || s === 'zeszyt') d.setAttribute('data-skin', s);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- ===================== NAGŁÓWEK ===================== -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="#salaries">
+        <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+          <path d="M9 22V14M14 22V10M19 22v-6M24 22V8" style="stroke:var(--logo-ink)" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <strong>BizCalc PL</strong>
+          <small data-i18n="app.tagline">Kalkulatory finansowe i podatkowe</small>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <span class="year-badge" id="yearBadge" data-i18n-attr="title:app.yearBadgeTitle"></span>
+
+        <!-- Przełącznik wyglądu: Zeszyt | Kasa (tylko ikony) -->
+        <div class="icon-group" role="group" data-i18n-attr="aria-label:skin.label">
+          <button type="button" class="icon-btn" data-skin="zeszyt" data-i18n-attr="aria-label:skin.zeszyt;title:skin.zeszyt">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4M11 8h5M11 12h5"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-skin="kasa" data-i18n-attr="aria-label:skin.kasa;title:skin.kasa">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg>
+          </button>
+        </div>
+
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label">
+          <button type="button" data-lang="pl" lang="pl">PL</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" data-lang="en" lang="en">EN</button>
+        </div>
+
+        <button type="button" id="themeToggle" class="icon-btn theme-toggle" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="container tabs" role="tablist" data-i18n-attr="aria-label:nav.label">
+      <button type="button" role="tab" class="tab" data-tab="salaries" id="tabbtn-salaries" aria-controls="tab-salaries"><span class="tab-no">1</span><span data-i18n="nav.salaries">Płace</span></button>
+      <button type="button" role="tab" class="tab" data-tab="bep" id="tabbtn-bep" aria-controls="tab-bep"><span class="tab-no">2</span><span data-i18n="nav.bep">Próg rentowności</span></button>
+      <button type="button" role="tab" class="tab" data-tab="loans" id="tabbtn-loans" aria-controls="tab-loans"><span class="tab-no">3</span><span data-i18n="nav.loans">Kredyty</span></button>
+      <button type="button" role="tab" class="tab" data-tab="jdg" id="tabbtn-jdg" aria-controls="tab-jdg"><span class="tab-no">4</span><span data-i18n="nav.jdg">Firma (JDG)</span></button>
+      <button type="button" role="tab" class="tab" data-tab="settings" id="tabbtn-settings" aria-controls="tab-settings"><span class="tab-no">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </span><span data-i18n="nav.settings">Stawki</span></button>
+    </nav>
+  </header>
+
+  <main class="container app-main">
+
+    <!-- ===================== 1. PŁACE ===================== -->
+    <section class="tab-panel" id="tab-salaries" role="tabpanel" aria-labelledby="tabbtn-salaries" hidden>
+      <header class="panel-head">
+        <p class="kicker" data-i18n="sal.kicker">Temat: wynagrodzenia i klin podatkowy</p>
+        <h1 data-i18n="sal.title">Kalkulator wynagrodzeń</h1>
+        <p class="lead" data-i18n="sal.lead"></p>
+      </header>
+
+      <div class="calc-layout">
+        <form class="panel calc-inputs" autocomplete="off" onsubmit="return false">
+          <p class="panel-title" data-i18n="common.taskData">Dane do zadania</p>
+
+          <fieldset class="field">
+            <legend class="field-head">
+              <span data-i18n="sal.contract">Rodzaj umowy</span>
+              <button type="button" class="help" data-tip="tip.contract" data-i18n-attr="aria-label:common.help">?</button>
+            </legend>
+            <div class="choice-cards">
+              <label class="choice"><input type="radio" name="sal-contract" value="uop" checked>
+                <span class="choice-body"><span class="choice-led" aria-hidden="true"></span><span class="choice-title" data-i18n="sal.contract.uop"></span><span class="choice-desc" data-i18n="sal.contract.uop.desc"></span></span></label>
+              <label class="choice"><input type="radio" name="sal-contract" value="zlecenie">
+                <span class="choice-body"><span class="choice-led" aria-hidden="true"></span><span class="choice-title" data-i18n="sal.contract.zlecenie"></span><span class="choice-desc" data-i18n="sal.contract.zlecenie.desc"></span></span></label>
+              <label class="choice"><input type="radio" name="sal-contract" value="dzielo">
+                <span class="choice-body"><span class="choice-led" aria-hidden="true"></span><span class="choice-title" data-i18n="sal.contract.dzielo"></span><span class="choice-desc" data-i18n="sal.contract.dzielo.desc"></span></span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="sal-gross" data-i18n="sal.gross">Wynagrodzenie brutto (miesięcznie)</label>
+              <button type="button" class="help" data-tip="tip.gross" data-i18n-attr="aria-label:common.help">?</button>
+            </div>
+            <div class="amount">
+              <button type="button" class="step-btn" data-step-for="sal-gross" data-step="-100">−</button>
+              <div class="input-wrap"><input id="sal-gross" type="number" min="0" max="100000000" step="0.01" value="4806" inputmode="decimal"><span class="unit">PLN</span></div>
+              <button type="button" class="step-btn plus" data-step-for="sal-gross" data-step="100">+</button>
+            </div>
+            <input type="range" class="slider" data-for="sal-gross" min="0" max="20000" step="100" value="4806" data-i18n-attr="aria-label:sal.gross">
+            <div class="slider-marks" data-marks-for="sal-gross"></div>
+          </div>
+
+          <fieldset class="field options">
+            <legend class="field-head"><span data-i18n="sal.options">Co wiemy o pracowniku?</span></legend>
+            <div class="check-list">
+              <label class="check" data-contracts="uop"><input type="checkbox" class="toggle" id="sal-commuter"><span class="check-text" data-i18n="sal.opt.commuter"></span>
+                <button type="button" class="help" data-tip="tip.kup" data-i18n-attr="aria-label:common.help">?</button></label>
+              <label class="check" data-contracts="uop zlecenie"><input type="checkbox" class="toggle" id="sal-pit2" checked><span class="check-text" data-i18n="sal.opt.pit2"></span>
+                <button type="button" class="help" data-tip="tip.pit2" data-i18n-attr="aria-label:common.help">?</button></label>
+              <label class="check" data-contracts="uop zlecenie"><input type="checkbox" class="toggle" id="sal-under26"><span class="check-text" data-i18n="sal.opt.under26"></span>
+                <button type="button" class="help" data-tip="tip.under26" data-i18n-attr="aria-label:common.help">?</button></label>
+              <label class="check" data-contracts="zlecenie"><input type="checkbox" class="toggle" id="sal-student"><span class="check-text" data-i18n="sal.opt.student"></span>
+                <button type="button" class="help" data-tip="tip.student" data-i18n-attr="aria-label:common.help">?</button></label>
+              <label class="check" data-contracts="zlecenie"><input type="checkbox" class="toggle" id="sal-sickness"><span class="check-text" data-i18n="sal.opt.sickness"></span>
+                <button type="button" class="help" data-tip="tip.sickness" data-i18n-attr="aria-label:common.help">?</button></label>
+              <label class="check" data-contracts="zlecenie dzielo"><input type="checkbox" class="toggle" id="sal-copyright"><span class="check-text" data-i18n="sal.opt.copyright"></span>
+                <button type="button" class="help" data-tip="tip.copyright" data-i18n-attr="aria-label:common.help">?</button></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="calc-results">
+          <div class="kpi-grid" data-kpis></div>
+          <div class="card steps-card" data-steps></div>
+
+          <div class="card only-zeszyt">
+            <div class="card-head">
+              <h2><span data-i18n="sal.waterfall">Od kosztu pracy do pensji netto</span>
+                <button type="button" class="help" data-tip="tip.wedge" data-i18n-attr="aria-label:common.help">?</button></h2>
+            </div>
+            <div data-waterfall></div>
+          </div>
+
+          <div class="card only-kasa">
+            <div class="card-head">
+              <h2><span data-i18n="sal.banknote">Banknot kosztu pracy</span>
+                <button type="button" class="help" data-tip="tip.wedge" data-i18n-attr="aria-label:common.help">?</button></h2>
+            </div>
+            <div data-wedge-chart></div>
+          </div>
+
+          <details class="card details-card">
+            <summary><span data-i18n="sal.breakdown">Pełne rozbicie składek</span></summary>
+            <div class="table-wrap"><table class="data-table" data-breakdown></table></div>
+          </details>
+
+          <div class="btn-row"><button type="button" class="btn btn-secondary" data-pin-btn></button></div>
+          <div class="card pin-card" data-pin-panel hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. PRÓG RENTOWNOŚCI ===================== -->
+    <section class="tab-panel" id="tab-bep" role="tabpanel" aria-labelledby="tabbtn-bep" hidden>
+      <header class="panel-head">
+        <p class="kicker" data-i18n="bep.kicker">Temat: koszty i próg rentowności</p>
+        <h1 data-i18n="bep.title">Próg rentowności (BEP)</h1>
+        <p class="lead" data-i18n="bep.lead"></p>
+      </header>
+
+      <div class="calc-layout">
+        <form class="panel calc-inputs" autocomplete="off" onsubmit="return false">
+          <p class="panel-title" data-i18n="common.taskData">Dane do zadania</p>
+          <div class="field">
+            <div class="field-head">
+              <label for="bep-fixed" data-i18n="bep.fixed">Koszty stałe (w okresie)</label>
+              <button type="button" class="help" data-tip="tip.fixedCosts" data-i18n-attr="aria-label:common.help">?</button>
+            </div>
+            <div class="amount">
+              <button type="button" class="step-btn" data-step-for="bep-fixed" data-step="-500">−</button>
+              <div class="input-wrap"><input id="bep-fixed" type="number" min="0" max="100000000" step="0.01" value="12000" inputmode="decimal"><span class="unit">PLN</span></div>
+              <button type="button" class="step-btn plus" data-step-for="bep-fixed" data-step="500">+</button>
+            </div>
+            <input type="range" class="slider" data-for="bep-fixed" min="0" max="100000" step="500" value="12000" data-i18n-attr="aria-label:bep.fixed">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="bep-price" data-i18n="bep.price">Cena jednostkowa netto</label>
+              <button type="button" class="help" data-tip="tip.unitPrice" data-i18n-attr="aria-label:common.help">?</button>
+            </div>
+            <div class="amount">
+              <button type="button" class="step-btn" data-step-for="bep-price" data-step="-1">−</button>
+              <div class="input-wrap"><input id="bep-price" type="number" min="0" max="100000000" step="0.01" value="45" inputmode="decimal"><span class="unit">PLN</span></div>
+              <button type="button" class="step-btn plus" data-step-for="bep-price" data-step="1">+</button>
+            </div>
+            <input type="range" class="slider" data-for="bep-price" min="0" max="300" step="0.5" value="45" data-i18n-attr="aria-label:bep.price">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="bep-var" data-i18n="bep.var">Koszt zmienny jednostkowy</label>
+              <button type="button" class="help" data-tip="tip.unitVar" data-i18n-attr="aria-label:common.help">?</button>
+            </div>
+            <div class="amount">
+              <button type="button" class="step-btn" data-step-for="bep-var" data-step="-1">−</button>
+              <div class="input-wrap"><input id="bep-var" type="number" min="0" max="100000000" step="0.01" value="25" inputmode="decimal"><span class="unit">PLN</span></div>
+              <button type="button" class="step-btn plus" data-step-for="bep-var" data-step="1">+</button>
+            </div>
+            <input type="range" class="slider" data-for="bep-var" min="0" max="300" step="0.5" value="25" data-i18n-attr="aria-label:bep.var">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="bep-planned" data-i18n="bep.planned">Planowana sprzedaż</label>
+              <button type="button" class="help" data-tip="tip.planned" data-i18n-attr="aria-label:common.help">?</button>
+            </div>
+            <div class="amount">
+              <button type="button" class="step-btn" data-step-for="bep-planned" data-step="-10">−</button>
+              <div class="input-wrap"><input id="bep-planned" type="number" min="0" max="100000000" step="1" value="800" inputmode="numeric"><span class="unit" data-i18n="unit.pcs">szt.</span></div>
+              <button type="button" class="step-btn plus" data-step-for="bep-planned" data-step="10">+</button>
+            </div>
+            <input type="range" class="slider" data-for="bep-planned" min="0" max="3000" step="10" value="800" data-i18n-attr="aria-label:bep.planned">
+            <div class="slider-marks" data-marks-for="bep-planned"></div>
+          </div>
+        </form>
+
+        <div class="calc-results">
+          <div class="alert alert-error" data-error hidden role="alert"></div>
+          <div class="kpi-grid" data-kpis></div>
+          <div class="card steps-card" data-steps></div>
+          <div class="card">
+            <div class="card-head"><h2 data-i18n="bep.chart">Przychody a koszty całkowite</h2></div>
+            <div class="chart-box" data-chart></div>
+            <p class="hint" data-i18n="chart.hoverHint"></p>
+          </div>
+          <div class="btn-row"><button type="button" class="btn btn-secondary" data-pin-btn></button></div>
+          <div class="card pin-card" data-pin-panel hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. KREDYTY ===================== -->
+    <section class="tab-panel" id="tab-loans" role="tabpanel" aria-labelledby="tabbtn-loans" hidden>
+      <header class="panel-head">
+        <p class="kicker" data-i18n="loan.kicker">Temat: kredyt i koszt pieniądza</p>
+        <h1 data-i18n="loan.title">Kalkulator kredytowy</h1>
+        <p class="lead" data-i18n="loan.lead"></p>
+      </header>
+
+      <div class="calc-layout">
+        <form class="panel calc-inputs" autocomplete="off" onsubmit="return false">
+          <p class="panel-title" data-i18n="common.taskData">Dane do zadania</p>
+          <div class="field">
+            <div class="field-head">
+              <label for="loan-amount" data-i18n="loan.amount">Kwota kredytu</label>
+              <button type="button" class="help" data-tip="tip.loanAmount" data-i18n-attr="aria-label:common.help">?</button>
+            </div>
+            <div class="amount">
+              <button type="button" class="step-btn" data-step-for="loan-amount" data-step="-10000">−</button>
+              <div class="input-wrap"><input id="loan-amount" type="number" min="0" max="100000000" step="0.01" value="300000" inputmode="decimal"><span class="unit">PLN</span></div>
+              <button type="button" class="step-btn plus" data-step-for="loan-amount" data-step="10000">+</button>
+            </div>
+            <input type="range" class="slider" data-for="loan-amount" min="0" max="1500000" step="5000" value="300000" data-i18n-attr="aria-label:loan.amount">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="loan-rate" data-i18n="loan.rate">Oprocentowanie roczne</label>
+              <button type="button" class="help" data-tip="tip.loanRate" data-i18n-attr="aria-label:common.help">?</button>
+            </div>
+            <div class="amount">
+              <button type="button" class="step-btn" data-step-for="loan-rate" data-step="-0.25">−</button>
+              <div class="input-wrap"><input id="loan-rate" type="number" min="0" max="100" step="0.01" value="7.2" inputmode="decimal"><span class="unit">%</span></div>
+              <button type="button" class="step-btn plus" data-step-for="loan-rate" data-step="0.25">+</button>
+            </div>
+            <input type="range" class="slider" data-for="loan-rate" min="0" max="20" step="0.05" value="7.2" data-i18n-attr="aria-label:loan.rate">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="loan-months" data-i18n="loan.months">Okres spłaty (miesiące)</label>
+              <button type="button" class="help" data-tip="tip.loanPeriod" data-i18n-attr="aria-label:common.help">?</button>
+            </div>
+            <div class="amount">
+              <button type="button" class="step-btn" data-step-for="loan-months" data-step="-12">−</button>
+              <div class="input-wrap"><input id="loan-months" type="number" min="1" max="600" step="1" value="300" inputmode="numeric"><span class="unit" data-i18n="unit.months">mies.</span></div>
+              <button type="button" class="step-btn plus" data-step-for="loan-months" data-step="12">+</button>
+            </div>
+            <input type="range" class="slider" data-for="loan-months" min="1" max="600" step="1" value="300" data-i18n-attr="aria-label:loan.months">
+            <div class="slider-marks" data-marks-for="loan-months"></div>
+            <p class="hint" data-months-hint></p>
+          </div>
+        </form>
+
+        <div class="calc-results">
+          <div class="compare-grid" data-compare></div>
+          <div class="card steps-card" data-steps></div>
+          <div class="card">
+            <div class="card-head"><h2 data-i18n="loan.chart">Wysokość raty w czasie</h2></div>
+            <div class="chart-box" data-chart></div>
+          </div>
+          <div class="btn-row"><button type="button" class="btn btn-secondary" data-pin-btn></button></div>
+          <div class="card pin-card" data-pin-panel hidden></div>
+
+          <div class="card">
+            <div class="card-head wrap">
+              <h2 data-i18n="loan.schedule">Harmonogram spłat</h2>
+              <div class="segmented" role="radiogroup">
+                <label><input type="radio" name="loan-view" value="annuity" checked><span data-i18n="loan.annuity">Raty równe</span></label>
+                <label><input type="radio" name="loan-view" value="decreasing"><span data-i18n="loan.decreasing">Raty malejące</span></label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary" data-action="copy" data-i18n="common.copy">Kopiuj</button>
+                <button type="button" class="btn btn-primary" data-action="csv" data-i18n="common.csv">Eksport CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap tall"><table class="data-table sticky-head" data-schedule></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. JDG ===================== -->
+    <section class="tab-panel" id="tab-jdg" role="tabpanel" aria-labelledby="tabbtn-jdg" hidden>
+      <header class="panel-head">
+        <p class="kicker" data-i18n="jdg.kicker">Temat: własna firma i formy opodatkowania</p>
+        <h1 data-i18n="jdg.title">Porównywarka form opodatkowania JDG</h1>
+        <p class="lead" data-i18n="jdg.lead"></p>
+      </header>
+
+      <div class="calc-layout">
+        <form class="panel calc-inputs" autocomplete="off" onsubmit="return false">
+          <p class="panel-title" data-i18n="common.taskData">Dane do zadania</p>
+          <div class="field">
+            <div class="field-head">
+              <label for="jdg-revenue" data-i18n="jdg.revenue">Przychód roczny</label>
+              <button type="button" class="help" data-tip="tip.revenue" data-i18n-attr="aria-label:common.help">?</button>
+            </div>
+            <div class="amount">
+              <button type="button" class="step-btn" data-step-for="jdg-revenue" data-step="-10000">−</button>
+              <div class="input-wrap"><input id="jdg-revenue" type="number" min="0" max="100000000" step="0.01" value="180000" inputmode="decimal"><span class="unit">PLN</span></div>
+              <button type="button" class="step-btn plus" data-step-for="jdg-revenue" data-step="10000">+</button>
+            </div>
+            <input type="range" class="slider" data-for="jdg-revenue" min="0" max="600000" step="1000" value="180000" data-i18n-attr="aria-label:jdg.revenue">
+            <div class="slider-marks" data-marks-for="jdg-revenue"></div>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="jdg-costs" data-i18n="jdg.costs">Koszty roczne</label>
+              <button type="button" class="help" data-tip="tip.costs" data-i18n-attr="aria-label:common.help">?</button>
+            </div>
+            <div class="amount">
+              <button type="button" class="step-btn" data-step-for="jdg-costs" data-step="-5000">−</button>
+              <div class="input-wrap"><input id="jdg-costs" type="number" min="0" max="100000000" step="0.01" value="30000" inputmode="decimal"><span class="unit">PLN</span></div>
+              <button type="button" class="step-btn plus" data-step-for="jdg-costs" data-step="5000">+</button>
+            </div>
+            <input type="range" class="slider" data-for="jdg-costs" min="0" max="300000" step="1000" value="30000" data-i18n-attr="aria-label:jdg.costs">
+          </div>
+          <fieldset class="field">
+            <legend class="field-head">
+              <span data-i18n="jdg.zusPreset">Składki ZUS (społeczne)</span>
+              <button type="button" class="help" data-tip="tip.zusSocial" data-i18n-attr="aria-label:common.help">?</button>
+            </legend>
+            <div class="choice-cards compact" data-zus-presets>
+              <label class="choice"><input type="radio" name="jdg-zus-preset" value="full" checked>
+                <span class="choice-body"><span class="choice-led" aria-hidden="true"></span><span class="choice-title" data-i18n="jdg.zus.full"></span><span class="choice-desc" data-preset-amount="full"></span></span></label>
+              <label class="choice"><input type="radio" name="jdg-zus-preset" value="preferential">
+                <span class="choice-body"><span class="choice-led" aria-hidden="true"></span><span class="choice-title" data-i18n="jdg.zus.preferential"></span><span class="choice-desc" data-preset-amount="preferential"></span></span></label>
+              <label class="choice"><input type="radio" name="jdg-zus-preset" value="startRelief">
+                <span class="choice-body"><span class="choice-led" aria-hidden="true"></span><span class="choice-title" data-i18n="jdg.zus.startRelief"></span><span class="choice-desc" data-preset-amount="startRelief"></span></span></label>
+              <label class="choice"><input type="radio" name="jdg-zus-preset" value="custom">
+                <span class="choice-body"><span class="choice-led" aria-hidden="true"></span><span class="choice-title" data-i18n="jdg.zus.custom"></span><span class="choice-desc" data-i18n="jdg.zus.customDesc"></span></span></label>
+            </div>
+            <div class="input-wrap mt">
+              <input id="jdg-zus" type="number" min="0" max="100000000" step="0.01" value="1926.76" inputmode="decimal" data-i18n-attr="aria-label:jdg.zusMonthly">
+              <span class="unit" data-i18n="unit.plnMonth">PLN/mies.</span>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="field-head">
+              <span data-i18n="jdg.ryczaltRate">Stawka ryczałtu</span>
+              <button type="button" class="help" data-tip="tip.ryczaltRate" data-i18n-attr="aria-label:common.help">?</button>
+            </legend>
+            <div class="pill-group" data-rate-pills></div>
+          </fieldset>
+          <p class="hint" data-i18n="jdg.note"></p>
+        </form>
+
+        <div class="calc-results">
+          <div class="card">
+            <div class="card-head wrap">
+              <h2 data-i18n="jdg.comparison">Porównanie form opodatkowania</h2>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary" data-action="copy" data-i18n="common.copy">Kopiuj</button>
+                <button type="button" class="btn btn-primary" data-action="csv" data-i18n="common.csv">Eksport CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap"><table class="data-table compare-table" data-compare-table></table></div>
+          </div>
+          <div class="card steps-card" data-steps></div>
+          <div class="card">
+            <div class="card-head"><h2 data-i18n="jdg.chart">Podział zysku brutto</h2></div>
+            <div data-jdg-chart></div>
+          </div>
+          <div class="btn-row"><button type="button" class="btn btn-secondary" data-pin-btn></button></div>
+          <div class="card pin-card" data-pin-panel hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STAWKI (tryb nauczyciela) ===================== -->
+    <section class="tab-panel" id="tab-settings" role="tabpanel" aria-labelledby="tabbtn-settings" hidden>
+      <header class="panel-head">
+        <p class="kicker" data-i18n="set.kicker">Dla nauczyciela</p>
+        <h1 data-i18n="set.title">Stawki roczne – tryb nauczyciela</h1>
+        <p class="lead" data-i18n="set.lead"></p>
+      </header>
+
+      <div class="panel settings-toolbar">
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-action="save" data-i18n="set.save">Zapisz stawki</button>
+          <button type="button" class="btn btn-secondary" data-action="export" data-i18n="set.export">Eksportuj JSON</button>
+          <label class="btn btn-secondary file-btn">
+            <span data-i18n="set.import">Importuj JSON</span>
+            <input type="file" accept="application/json,.json" data-action="import" hidden>
+          </label>
+          <button type="button" class="btn btn-danger" data-action="reset" data-i18n="set.reset">Przywróć domyślne stawki</button>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+      </div>
+
+      <form class="settings-form" data-settings-form autocomplete="off" onsubmit="return false"></form>
+    </section>
+  </main>
+
+  <!-- ===================== STOPKA ===================== -->
+  <footer class="app-footer">
+    <div class="container">© 2026 CappySoft.pl</div>
+  </footer>
+
+  <!-- Dymek podpowiedzi kontekstowych [?] -->
+  <div id="tooltip" class="tooltip-bubble" role="tooltip" hidden></div>
+
+  <noscript><p class="container alert alert-error">BizCalc PL wymaga włączonej obsługi JavaScript.</p></noscript>
+
+  <!--
+    Skrypty klasyczne (nie moduły ES), aby aplikacja działała po dwukliku index.html (file://) bez serwera.
+    Każdy plik rejestruje się w globalnej przestrzeni nazw window.BizCalc. Kolejność ma znaczenie.
+  -->
+  <!-- Rdzeń -->
+  <script src="js/core/money.js"></script>
+  <script src="js/core/defaultConfig.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/i18n.js"></script>
+  <script src="js/core/configManager.js"></script>
+  <script src="js/core/theme.js"></script>
+  <script src="js/core/skin.js"></script>
+  <!-- Słowniki -->
+  <script src="js/i18n/pl.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <!-- Silniki obliczeń (czyste funkcje, testowane w tests/) -->
+  <script src="js/calc/calcSalaries.js"></script>
+  <script src="js/calc/calcBep.js"></script>
+  <script src="js/calc/calcLoans.js"></script>
+  <script src="js/calc/calcJdg.js"></script>
+  <!-- Komponenty UI -->
+  <script src="js/ui/inputs.js"></script>
+  <script src="js/ui/tooltips.js"></script>
+  <script src="js/ui/pinCompare.js"></script>
+  <script src="js/ui/steps.js"></script>
+  <script src="js/ui/charts.js"></script>
+  <!-- Widoki zakładek -->
+  <script src="js/views/salariesView.js"></script>
+  <script src="js/views/bepView.js"></script>
+  <script src="js/views/loansView.js"></script>
+  <script src="js/views/jdgView.js"></script>
+  <script src="js/views/settingsView.js"></script>
+  <!-- Start aplikacji -->
+  <script src="js/app.js"></script>
+</body>
+</html>

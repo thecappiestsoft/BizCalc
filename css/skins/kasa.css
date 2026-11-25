@@ -1,0 +1,295 @@
+/* =========================================================
+   skins/kasa.css — skórka „Kalkulator kasowy”.
+   Panel danych = grafitowe urządzenie z wyświetlaczami LCD, klawiszami
+   i przełącznikami; wyniki krok po kroku = paragon z drukarki.
+   ========================================================= */
+
+/* ---------- Klawisze (wspólny kształt) ---------- */
+[data-skin="kasa"] .btn,
+[data-skin="kasa"] .icon-btn,
+[data-skin="kasa"] .step-btn,
+[data-skin="kasa"] .tab,
+[data-skin="kasa"] .slider-mark,
+[data-skin="kasa"] .pill span,
+[data-skin="kasa"] .lang-switch,
+[data-skin="kasa"] .icon-group,
+[data-skin="kasa"] .segmented {
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--ff-spacemono);
+}
+[data-skin="kasa"] .btn,
+[data-skin="kasa"] .step-btn,
+[data-skin="kasa"] .pill span {
+  background: var(--key);
+  color: var(--key-ink);
+  box-shadow: 0 4px 0 var(--key-shadow);
+  font-weight: 700;
+}
+[data-skin="kasa"] .btn:hover { transform: none; filter: brightness(1.04); }
+[data-skin="kasa"] .btn:active,
+[data-skin="kasa"] .step-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--key-shadow); }
+[data-skin="kasa"] .btn-primary,
+[data-skin="kasa"] .step-btn.plus,
+[data-skin="kasa"] .pill input:checked + span { background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 0 #b85a16; }
+[data-skin="kasa"] .btn-secondary[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 0 #b85a16; }
+[data-skin="kasa"] .btn-danger { background: #c8553d; color: #fff; box-shadow: 0 4px 0 #8a3322; }
+
+/* Grafitowe klawisze w nagłówku */
+[data-skin="kasa"] .icon-btn,
+[data-skin="kasa"] .lang-switch,
+[data-skin="kasa"] .icon-group,
+[data-skin="kasa"] .year-badge {
+  background: var(--key-dark);
+  color: var(--key-dark-ink);
+  box-shadow: 0 4px 0 var(--key-dark-shadow);
+  border: 0;
+}
+[data-skin="kasa"] .year-badge { border-radius: var(--radius-sm); color: var(--accent); }
+[data-skin="kasa"] .icon-group .icon-btn { box-shadow: none; border-radius: 6px; color: var(--key-dark-ink); }
+[data-skin="kasa"] .icon-btn[aria-pressed="true"],
+[data-skin="kasa"] .icon-group .icon-btn[aria-pressed="true"],
+[data-skin="kasa"] .lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+[data-skin="kasa"] .lang-switch button { color: var(--key-dark-ink); border-radius: 6px; }
+[data-skin="kasa"] .lang-sep { color: #5a6168; }
+[data-skin="kasa"] .theme-toggle .icon-sun { color: inherit; }
+
+/* ---------- Zakładki = klawisze trybu ---------- */
+[data-skin="kasa"] .tabs { gap: 8px; padding-bottom: 10px; }
+[data-skin="kasa"] .tab {
+  background: var(--key-dark);
+  color: var(--key-dark-ink);
+  box-shadow: 0 4px 0 var(--key-dark-shadow);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+[data-skin="kasa"] .tab .tab-no { background: #23272b; color: var(--accent); border-radius: 4px; }
+[data-skin="kasa"] .tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 0 #b85a16; }
+[data-skin="kasa"] .tab[aria-selected="true"] .tab-no { background: var(--accent-ink); }
+
+/* ---------- Nagłówki sekcji ---------- */
+[data-skin="kasa"] .kicker { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; }
+[data-skin="kasa"] h1 { font-weight: 800; letter-spacing: -0.02em; }
+
+/* ---------- Urządzenie (panel danych) ---------- */
+[data-skin="kasa"] .calc-inputs {
+  padding: 22px;
+  border-radius: 26px;
+  box-shadow: 0 10px 0 #15181b, 0 24px 40px rgba(0, 0, 0, 0.25);
+}
+[data-skin="kasa"] .panel-title,
+[data-skin="kasa"] .calc-inputs .field-head {
+  font-family: var(--ff-spacemono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--panel-muted);
+}
+[data-skin="kasa"] .panel-title { margin-bottom: var(--sp-3); }
+[data-skin="kasa"] .calc-inputs .hint { color: var(--panel-muted); }
+
+/* Wyświetlacz LCD */
+[data-skin="kasa"] .input-wrap {
+  border: 0;
+  border-radius: 10px;
+  background: var(--field-bg);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
+  padding: 0 6px;
+}
+[data-skin="kasa"] .input-wrap input {
+  font-size: 2.6rem;
+  font-weight: 400;
+  text-align: right;
+  line-height: 1;
+  padding: 8px 4px;
+}
+[data-skin="kasa"] .input-wrap .unit { font-family: var(--ff-lcd); font-size: 1.3rem; color: var(--field-ink); opacity: 0.75; }
+[data-skin="kasa"] .input-wrap:focus-within { background: #c7d4ad; }
+[data-skin="kasa"] .input-wrap.is-invalid { background: #e3b9a8; }
+[data-skin="kasa"] .settings-form .input-wrap input { font-size: 1.8rem; }
+
+[data-skin="kasa"] .step-btn { width: 52px; height: 52px; border-radius: 10px; font-size: 1.5rem; }
+
+/* Suwak i znaczniki */
+[data-skin="kasa"] .slider-marks { background-image: repeating-linear-gradient(90deg, #5a6168 0 1px, transparent 1px 10%); }
+[data-skin="kasa"] .slider-mark { background: var(--key-dark) !important; color: var(--accent); box-shadow: 0 2px 0 var(--key-dark-shadow); font-size: 10px; text-transform: uppercase; }
+[data-skin="kasa"] .slider-mark::before { background: var(--accent); }
+
+/* Wybór = klawisze z diodą */
+[data-skin="kasa"] .choice-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+[data-skin="kasa"] .choice-cards.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-skin="kasa"] .choice-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 70px;
+  padding: 10px 6px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--key-dark);
+  color: var(--key-dark-ink);
+  box-shadow: 0 4px 0 var(--key-dark-shadow);
+  text-align: center;
+}
+[data-skin="kasa"] .choice-led { width: 10px; height: 10px; border: 0; background: #15181b; }
+[data-skin="kasa"] .choice-title { font-size: 14px; line-height: 1.15; }
+[data-skin="kasa"] .choice-desc { display: none; }
+[data-skin="kasa"] .choice-cards.compact .choice-desc { display: block; font-family: var(--ff-spacemono); font-size: 11px; color: var(--accent); }
+[data-skin="kasa"] .choice input:checked + .choice-body {
+  transform: translateY(3px);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+[data-skin="kasa"] .choice input:checked + .choice-body .choice-led { background: var(--led); box-shadow: 0 0 10px var(--led); }
+
+/* Opcje = przełączniki dźwigienkowe */
+[data-skin="kasa"] .check-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+  background: #23272b;
+  border-radius: 12px;
+  padding: 14px 10px;
+}
+[data-skin="kasa"] .check { flex-direction: column; gap: 8px; text-align: center; font-family: var(--ff-spacemono); font-size: 11px; font-weight: 700; color: var(--panel-ink); position: relative; }
+[data-skin="kasa"] .check .help { position: absolute; top: -6px; right: 4px; }
+[data-skin="kasa"] .check .toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 52px;
+  height: 28px;
+  border-radius: 14px;
+  background: #15181b;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+[data-skin="kasa"] .check .toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #8c949c;
+  box-shadow: 0 2px 0 #5a6168;
+  transition: left var(--transition);
+}
+[data-skin="kasa"] .check .toggle:checked { background: #3f2a16; }
+[data-skin="kasa"] .check .toggle:checked::after { left: 27px; background: var(--accent); box-shadow: 0 2px 0 #b85a16, 0 0 10px rgba(242, 154, 74, 0.6); }
+[data-skin="kasa"] .check .toggle:checked + .check-text { background: none; color: var(--accent); }
+
+/* Pomoc = mały klawisz */
+[data-skin="kasa"] .help { border-radius: 6px; background: var(--accent); color: var(--accent-ink); box-shadow: 0 2px 0 #b85a16; }
+
+/* ---------- Karty wyników = moduły na biurku ---------- */
+[data-skin="kasa"] .card,
+[data-skin="kasa"] .settings-toolbar { border: 0; }
+[data-skin="kasa"] .card-head h2 { font-weight: 700; }
+[data-skin="kasa"] .compare-card.winner { background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent), var(--shadow); }
+[data-skin="kasa"] .segmented { background: var(--key-dark); padding: 3px; }
+[data-skin="kasa"] .segmented span { color: var(--key-dark-ink); border-radius: 6px; font-size: 12px; }
+[data-skin="kasa"] .segmented input:checked + span { background: var(--accent); color: var(--accent-ink); }
+[data-skin="kasa"] .details-card summary::before { border: 0; background: var(--key-dark); color: var(--accent); border-radius: 6px; }
+[data-skin="kasa"] .pin-card { border: 3px dashed var(--accent); }
+[data-skin="kasa"] .pin-card .card-head h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
+[data-skin="kasa"] .tooltip-bubble { border: 0; background: var(--key-dark); color: var(--key-dark-ink); box-shadow: 0 6px 0 var(--key-dark-shadow); }
+
+/* KPI = wyświetlacze LCD w grafitowej obudowie */
+[data-skin="kasa"] .kpi { border: 0; background: var(--panel-bg); color: var(--panel-ink); box-shadow: 0 5px 0 #15181b; }
+[data-skin="kasa"] .kpi-label { color: var(--panel-muted); font-family: var(--ff-spacemono); }
+[data-skin="kasa"] .kpi-value {
+  font-family: var(--ff-lcd);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: clip;
+  background: var(--field-bg);
+  color: var(--field-ink);
+  border-radius: 8px;
+  padding: 8px 10px 4px;
+  margin-top: 8px;
+  text-align: right;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+[data-skin="kasa"] .kpi-sub { color: var(--panel-muted); margin-top: 6px; }
+[data-skin="kasa"] .kpi.primary { background: var(--panel-bg); }
+[data-skin="kasa"] .kpi.primary .kpi-label { color: var(--accent); opacity: 1; }
+[data-skin="kasa"] .kpi.primary .kpi-value { background: #d4e0b6; }
+[data-skin="kasa"] .kpi.negative .kpi-value { color: #8a1f0e; }
+[data-skin="kasa"] .kpi.positive .kpi-value { color: #1e4a12; }
+[data-skin="kasa"] .kpi .help { box-shadow: none; background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- Kroki rozwiązania = paragon ---------- */
+[data-skin="kasa"] .steps-card {
+  position: relative;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.18));
+  font-family: var(--ff-spacemono);
+  max-width: 560px;
+  width: 100%;
+  align-self: center;
+  margin: 12px 0;
+}
+/* Ząbkowane krawędzie paragonu */
+[data-skin="kasa"] .steps-card::before,
+[data-skin="kasa"] .steps-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--paper) 50%) 0 0 / 12px 12px repeat-x,
+    linear-gradient(-135deg, transparent 50%, var(--paper) 50%) 0 0 / 12px 12px repeat-x;
+}
+[data-skin="kasa"] .steps-card::before { top: -12px; }
+[data-skin="kasa"] .steps-card::after { bottom: -12px; transform: rotate(180deg); }
+[data-skin="kasa"] .steps-card .card-head { flex-direction: column; gap: 6px; text-align: center; border-bottom: 1px dashed currentColor; padding-bottom: 10px; }
+[data-skin="kasa"] .steps-card .card-head h2 { font-family: var(--ff-spacemono); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.95rem; justify-content: center; }
+[data-skin="kasa"] .steps-card .btn { box-shadow: none; background: transparent; border: 1px dashed currentColor; color: inherit; min-height: 34px; font-size: 11px; }
+[data-skin="kasa"] .steps-card .btn[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); }
+[data-skin="kasa"] .steps { gap: 4px; }
+[data-skin="kasa"] .step {
+  grid-template-columns: minmax(0, 1fr) auto;
+  border: 0;
+  border-radius: 0;
+  padding: 4px 0;
+  background: transparent;
+  color: inherit;
+  gap: 2px 12px;
+}
+[data-skin="kasa"] .step-no { display: none; }
+[data-skin="kasa"] .step-title { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+[data-skin="kasa"] .step-formula { color: inherit; opacity: 0.7; font-size: 12px; }
+[data-skin="kasa"] .step-result { color: inherit; background: none; font-size: 1rem; align-self: start; }
+[data-skin="kasa"] .step.final {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  border-top: 2px dashed currentColor;
+  margin-top: 8px;
+  padding-top: 10px;
+}
+[data-skin="kasa"] .step.final .step-result { font-size: 1.7rem; }
+[data-skin="kasa"] .step.note { border-top: 1px dashed currentColor; }
+[data-skin="kasa"] .steps-card.quiz .step-result:not(.revealed) { background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 0 4px, transparent 4px 8px); }
+[data-skin="kasa"] .steps-card.quiz .step-result:not(.revealed)::after { color: var(--paper-ink); }
+[data-skin="kasa"] .receipt-foot { display: block; text-align: center; font-size: 11px; opacity: 0.6; margin-top: 14px; }
+
+/* Banknot (słupki skumulowane) */
+[data-skin="kasa"] .wedge-track { border-radius: 8px; box-shadow: inset 0 0 0 3px var(--surface), 0 0 0 3px #3e5a3a; }
+[data-skin="kasa"] .wedge-bar { height: 64px; }
+
+@media (max-width: 640px) {
+  [data-skin="kasa"] .choice-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-skin="kasa"] .step-result { grid-column: auto; }
+}

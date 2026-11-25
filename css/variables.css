@@ -1,0 +1,300 @@
+/* =========================================================
+   variables.css — tokeny wyglądu.
+
+   Dwie skórki × dwa motywy (atrybuty na <html>):
+     data-skin="zeszyt" (domyślna)  light → zeszyt w kratkę,  dark → szkolna tablica
+     data-skin="kasa"               light → kasa na biurku,   dark → kasa nocą
+
+   Komponenty (components.css, calculator.css) używają WYŁĄCZNIE tych tokenów.
+   Kształty charakterystyczne dla skórki (zakładki, przełączniki, paragon) są w css/skins/*.css.
+   ========================================================= */
+:root {
+  /* Odstępy i wymiary wspólne */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --container: 1280px;
+  --transition: 160ms ease;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+
+  /* Rodziny czcionek z zamiennikami systemowymi (działają offline) */
+  --ff-lexend: "Lexend", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --ff-hand: "Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  --ff-jet: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --ff-archivo: "Archivo", "Segoe UI", system-ui, Arial, sans-serif;
+  --ff-spacemono: "Space Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+  --ff-lcd: "VT323", "Lucida Console", "Courier New", monospace;
+}
+
+/* ---------------------------------------------------------
+   ZESZYT — jasny (domyślny)
+   --------------------------------------------------------- */
+:root,
+[data-skin="zeszyt"] {
+  --font-body: var(--ff-lexend);
+  --font-display: var(--ff-lexend);
+  --font-hand: var(--ff-hand);
+  --font-num: var(--ff-jet);
+  --font-input: var(--ff-jet);
+
+  --bg: #fffefa;
+  --bg-grid: #dce6f2;
+  --bg-image: linear-gradient(var(--bg-grid) 1px, transparent 1px), linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  --bg-size: 20px 20px;
+  --margin-line: #f0a8a8;
+
+  --ink: #1f2a44;
+  --muted: #55607a;
+  --line: #1f2a44;
+  --line-soft: #b7c1d4;
+  --line-w: 2px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 4px 4px 0 var(--line);
+  --shadow-sm: 3px 3px 0 var(--line);
+
+  --surface: #ffffff;
+  --surface-2: #f4f6fa;
+  --panel-bg: transparent;
+  --panel-ink: var(--ink);
+  --panel-muted: var(--muted);
+
+  --field-bg: transparent;
+  --field-ink: var(--ink);
+  --field-line: #2b4c9b;
+
+  --accent: #2b4c9b;
+  --accent-ink: #ffffff;
+  --accent-soft: #cde3ff;
+  --hand: #d1495b;
+
+  --hl-yellow: #ffe66d;
+  --hl-pink: #ffd1dc;
+  --hl-blue: #cde3ff;
+  --hl-orange: #ffe3b3;
+  --hl-green: #cff2dc;
+  --hl-gray: #ececec;
+  --hl-violet: #e2d6fa;
+
+  --primary: var(--hl-yellow);
+  --primary-ink: var(--ink);
+
+  --pos: #1d7a46;
+  --neg: #c0392b;
+  --neg-bg: #fde8e6;
+
+  --logo: #1f2a44;
+  --logo-ink: #ffe66d;
+
+  /* Wykresy */
+  --c-net: #ffd84a;
+  --c-pit: #f28aa5;
+  --c-health: #ffbf66;
+  --c-social: #7fb2f0;
+  --c-employer: #b49ae6;
+  --c-revenue: #2b4c9b;
+  --c-cost: #d1495b;
+  --c-fixed: #7d869b;
+  --c-annuity: #2b4c9b;
+  --c-decreasing: #e07b00;
+  --c-profit-area: rgba(43, 166, 100, 0.16);
+  --c-loss-area: rgba(209, 73, 91, 0.14);
+  --grid: #e3e9f2;
+  --seg-ink: #1f2a44;
+
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------
+   ZESZYT — ciemny = szkolna tablica (dobra na rzutnik)
+   --------------------------------------------------------- */
+[data-skin="zeszyt"][data-theme="dark"],
+:root[data-theme="dark"]:not([data-skin]) {
+  --bg: #1f3a2e;
+  --bg-grid: rgba(255, 255, 255, 0.05);
+  --margin-line: rgba(244, 166, 184, 0.35);
+
+  --ink: #f3f1e7;
+  --muted: #c3d1c6;
+  --line: rgba(243, 241, 231, 0.85);
+  --line-soft: rgba(243, 241, 231, 0.35);
+  --shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+  --shadow-sm: 3px 3px 0 rgba(0, 0, 0, 0.35);
+
+  --surface: #28473a;
+  --surface-2: #2f5243;
+  --field-line: #f6e27f;
+
+  --accent: #f6e27f;
+  --accent-ink: #1f3a2e;
+  --accent-soft: rgba(156, 201, 245, 0.25);
+  --hand: #f6e27f;
+
+  --hl-yellow: rgba(246, 226, 127, 0.38);
+  --hl-pink: rgba(244, 166, 184, 0.35);
+  --hl-blue: rgba(156, 201, 245, 0.32);
+  --hl-orange: rgba(255, 196, 120, 0.32);
+  --hl-green: rgba(150, 230, 180, 0.3);
+  --hl-gray: rgba(255, 255, 255, 0.14);
+  --hl-violet: rgba(200, 175, 250, 0.3);
+
+  --primary: #f6e27f;
+  --primary-ink: #1f3a2e;
+
+  --pos: #9be7b4;
+  --neg: #ffa3a3;
+  --neg-bg: rgba(255, 120, 120, 0.15);
+
+  --logo: #f6e27f;
+  --logo-ink: #1f3a2e;
+
+  --c-net: #f6e27f;
+  --c-pit: #f4a6b8;
+  --c-health: #ffc478;
+  --c-social: #9cc9f5;
+  --c-employer: #c8affa;
+  --c-revenue: #9cc9f5;
+  --c-cost: #f4a6b8;
+  --c-fixed: #c3d1c6;
+  --c-annuity: #9cc9f5;
+  --c-decreasing: #ffc478;
+  --c-profit-area: rgba(155, 231, 180, 0.16);
+  --c-loss-area: rgba(244, 166, 184, 0.16);
+  --grid: rgba(255, 255, 255, 0.09);
+  --seg-ink: #1f3a2e;
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------
+   KASA — jasny: grafitowa kasa na jasnym biurku
+   --------------------------------------------------------- */
+[data-skin="kasa"] {
+  --font-body: var(--ff-archivo);
+  --font-display: var(--ff-archivo);
+  --font-hand: var(--ff-spacemono);
+  --font-num: var(--ff-spacemono);
+  --font-input: var(--ff-lcd);
+
+  --bg: #d8d2c6;
+  --bg-grid: transparent;
+  --bg-image: none;
+  --bg-size: auto;
+  --margin-line: transparent;
+
+  --ink: #1d2024;
+  --muted: #565b62;
+  --line: #2a2e33;
+  --line-soft: #b9b2a4;
+  --line-w: 0px;
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow: 0 6px 0 #a39c8e, 0 14px 24px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 4px 0 #a39c8e;
+
+  --surface: #fbfaf6;
+  --surface-2: #efebe2;
+  --paper: #fbfaf6;
+  --paper-ink: #26282b;
+  --panel-bg: #2a2e33;
+  --panel-ink: #e7e9eb;
+  --panel-muted: #9aa1a8;
+
+  --field-bg: #b7c49e;
+  --field-ink: #1e2a12;
+  --field-line: transparent;
+
+  --accent: #f29a4a;
+  --accent-ink: #1d2024;
+  --accent-soft: #fde3c8;
+  --hand: #b85a16;
+
+  --key: #ece6d8;
+  --key-ink: #1d2024;
+  --key-shadow: #a9a190;
+  --key-dark: #3a3f45;
+  --key-dark-ink: #e7e9eb;
+  --key-dark-shadow: #15181b;
+  --led: #7cf07a;
+
+  --hl-yellow: #fde3c8;
+  --hl-pink: #f6d3cc;
+  --hl-blue: #d5e0f0;
+  --hl-orange: #fde3c8;
+  --hl-green: #d9ead2;
+  --hl-gray: #ebe7de;
+  --hl-violet: #e3dbef;
+
+  --primary: #2a2e33;
+  --primary-ink: #e7e9eb;
+
+  --pos: #2f7d32;
+  --neg: #b3361f;
+  --neg-bg: #f8dcd5;
+
+  --logo: #2a2e33;
+  --logo-ink: #f29a4a;
+
+  --c-net: #5e8a55;
+  --c-pit: #c8553d;
+  --c-health: #e0a93b;
+  --c-social: #4c6fa8;
+  --c-employer: #7a5ba6;
+  --c-revenue: #5e8a55;
+  --c-cost: #c8553d;
+  --c-fixed: #7b8088;
+  --c-annuity: #4c6fa8;
+  --c-decreasing: #e07a2e;
+  --c-profit-area: rgba(94, 138, 85, 0.16);
+  --c-loss-area: rgba(200, 85, 61, 0.14);
+  --grid: #e5e0d5;
+  --seg-ink: #ffffff;
+
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------
+   KASA — ciemny: kasa nocą (ciemne biurko, przygaszony papier)
+   --------------------------------------------------------- */
+[data-skin="kasa"][data-theme="dark"] {
+  --bg: #111315;
+  --ink: #e7e9eb;
+  --muted: #a3aab1;
+  --line-soft: #3a3f45;
+  --shadow: 0 6px 0 #050607, 0 14px 24px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 4px 0 #050607;
+
+  --surface: #1b1e21;
+  --surface-2: #262a2e;
+  --panel-bg: #23272b;
+  --paper: #e4e0d6;
+
+  --hl-yellow: #4a3a24;
+  --hl-pink: #4a2c28;
+  --hl-blue: #26344a;
+  --hl-orange: #4a3a24;
+  --hl-green: #2b3d2a;
+  --hl-gray: #2c3136;
+  --hl-violet: #372e47;
+  --accent-soft: #3d2c1c;
+  --neg-bg: #3d1f1a;
+  --pos: #7fd88a;
+  --neg: #ff8a73;
+  --hand: #f29a4a;
+
+  --primary: #f29a4a;
+  --primary-ink: #1d2024;
+
+  --logo: #f29a4a;
+  --logo-ink: #1d2024;
+  --c-fixed: #9aa1a8;
+  --grid: #2c3136;
+
+  color-scheme: dark;
+}

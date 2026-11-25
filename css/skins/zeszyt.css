@@ -1,0 +1,57 @@
+/* =========================================================
+   skins/zeszyt.css — skórka „Zeszyt w kratkę” (domyślna).
+   Tryb ciemny tej skórki to „szkolna tablica” (tokeny w variables.css).
+   Tu tylko kształty charakterystyczne: przekładki zakładek, marginesy, „pismo odręczne”.
+   ========================================================= */
+
+/* Czerwony margines zeszytu */
+[data-skin="zeszyt"] .app-main {
+  background: linear-gradient(90deg, transparent 0, transparent 2px, var(--margin-line) 2px, var(--margin-line) 4px, transparent 4px) left top / 4px 100% no-repeat;
+  padding-left: calc(var(--sp-5) + 14px);
+}
+
+/* Zakładki jak kolorowe przekładki w segregatorze */
+[data-skin="zeszyt"] .tabs { border-bottom: 3px solid var(--line); }
+[data-skin="zeszyt"] .tab {
+  border: var(--line-w) solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  color: var(--ink);
+  background: var(--tab-color, var(--hl-gray));
+}
+[data-skin="zeszyt"] .tab[data-tab="salaries"] { --tab-color: var(--hl-yellow); }
+[data-skin="zeszyt"] .tab[data-tab="bep"] { --tab-color: var(--hl-pink); }
+[data-skin="zeszyt"] .tab[data-tab="loans"] { --tab-color: var(--hl-blue); }
+[data-skin="zeszyt"] .tab[data-tab="jdg"] { --tab-color: var(--hl-green); }
+[data-skin="zeszyt"] .tab[data-tab="settings"] { --tab-color: var(--hl-gray); }
+[data-skin="zeszyt"] .tab .tab-no { border: 1.5px solid var(--line); background: var(--surface); }
+[data-skin="zeszyt"] .tab:hover { transform: translateY(-2px); }
+[data-skin="zeszyt"] .tab[aria-selected="true"] {
+  min-height: 52px;
+  margin-bottom: -3px;
+  padding-bottom: 13px;
+  font-weight: 700;
+  border-width: 3px;
+  border-bottom: 0;
+}
+[data-skin="zeszyt"] .tab[aria-selected="true"] .tab-no { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* Panel danych: bez ramki — pola leżą bezpośrednio na kratce */
+[data-skin="zeszyt"] .calc-inputs { padding: 4px 8px 4px 0; }
+
+/* Nagłówek pod kartką: delikatna linia */
+[data-skin="zeszyt"] .header-inner { border-bottom: 0; }
+
+/* Szkolna tablica: odręczne nagłówki wyglądają jak kreda */
+[data-skin="zeszyt"][data-theme="dark"] h1 { letter-spacing: 0; text-shadow: 0 0 1px rgba(243, 241, 231, 0.4); }
+[data-skin="zeszyt"][data-theme="dark"] .card,
+[data-skin="zeszyt"][data-theme="dark"] .kpi,
+[data-skin="zeszyt"][data-theme="dark"] .step { border-style: solid; }
+[data-skin="zeszyt"][data-theme="dark"] .choice-body,
+[data-skin="zeszyt"][data-theme="dark"] .step-btn:not(.plus),
+[data-skin="zeszyt"][data-theme="dark"] .pill span { background: var(--surface); }
+[data-skin="zeszyt"][data-theme="dark"] .data-table tr.highlight td { color: var(--ink); }
+
+@media (max-width: 640px) {
+  [data-skin="zeszyt"] .app-main { padding-left: calc(var(--sp-3) + 10px); }
+}

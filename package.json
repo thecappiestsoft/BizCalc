@@ -1,0 +1,16 @@
+{
+  "name": "bizcalc-pl",
+  "version": "1.0.0",
+  "description": "BizCalc PL – offline financial and tax calculators (salaries, BEP, loans, sole-trader taxation) with PL/EN UI",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/tax.test.js tests/i18n.test.js",
+    "start": "npx --yes http-server . -p 8080 -c-1",
+    "build:single": "node tools/build-single.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "CappySoft.pl",
+  "license": "UNLICENSED"
+}

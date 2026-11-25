@@ -1,0 +1,28 @@
+/* =========================================================
+   fonts.css — czcionki dostępne offline (opcjonalnie).
+
+   Domyślnie czcionki ładują się z Google Fonts (link w index.html).
+   Bez internetu przeglądarka użyje zamienników systemowych z css/variables.css.
+
+   Aby mieć pełny wygląd także offline:
+   1. Pobierz pliki .woff2 (np. z https://gwfh.mranftl.com lub fonts.google.com)
+      do katalogu assets/fonts/ pod nazwami użytymi poniżej.
+   2. Odkomentuj odpowiednie bloki @font-face.
+   ========================================================= */
+
+/*
+@font-face { font-family: "Lexend"; font-weight: 400 700; font-display: swap;
+  src: local("Lexend"), url("../assets/fonts/lexend.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 600 700; font-display: swap;
+  src: local("Caveat"), url("../assets/fonts/caveat.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500 700; font-display: swap;
+  src: local("JetBrains Mono"), url("../assets/fonts/jetbrains-mono.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 500 800; font-display: swap;
+  src: local("Archivo"), url("../assets/fonts/archivo.woff2") format("woff2"); }
+@font-face { font-family: "Space Mono"; font-weight: 400; font-display: swap;
+  src: local("Space Mono"), url("../assets/fonts/space-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "Space Mono"; font-weight: 700; font-display: swap;
+  src: local("Space Mono Bold"), url("../assets/fonts/space-mono-700.woff2") format("woff2"); }
+@font-face { font-family: "VT323"; font-weight: 400; font-display: swap;
+  src: local("VT323"), url("../assets/fonts/vt323.woff2") format("woff2"); }
+*/

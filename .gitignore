@@ -1,0 +1,8 @@
+# Zależności i pliki tymczasowe
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Wersja w jednym pliku jest generowana poleceniem `npm run build:single`
+dist/

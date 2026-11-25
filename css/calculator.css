@@ -1,0 +1,276 @@
+/* =========================================================
+   calculator.css — układ kalkulatorów (lewa: dane, prawa: wyniki),
+   KPI, kroki rozwiązania, wykresy, porównania, ustawienia.
+   ========================================================= */
+.calc-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
+}
+.calc-inputs { position: sticky; top: 150px; scrollbar-width: thin; max-height: calc(100vh - 170px); overflow-y: auto; overscroll-behavior: contain; }
+.calc-results { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; }
+
+@media (max-width: 980px) {
+  .calc-layout { grid-template-columns: 1fr; }
+  .calc-inputs { position: static; max-height: none; overflow: visible; }
+}
+
+/* ---------- KPI ---------- */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--sp-4); }
+.kpi {
+  min-width: 0;
+  background: var(--surface);
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--sp-4);
+}
+.kpi-label { display: flex; align-items: center; gap: var(--sp-2); color: var(--muted); font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-value {
+  font-family: var(--font-num);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 700;
+  margin-top: var(--sp-1);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-sub { color: var(--muted); font-size: var(--fs-xs); margin-top: 2px; }
+.kpi.primary { background: var(--primary); color: var(--primary-ink); }
+.kpi.primary .kpi-label, .kpi.primary .kpi-sub { color: inherit; opacity: 0.8; }
+.kpi.primary .help { background: var(--primary-ink); color: var(--primary); }
+.kpi.negative .kpi-value { color: var(--neg); }
+.kpi.positive .kpi-value { color: var(--pos); }
+
+/* ---------- Rozwiązanie krok po kroku ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.step {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: var(--sp-3);
+  align-items: center;
+  padding: 10px 14px;
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.step-no {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: var(--step-hl, var(--hl-gray));
+}
+.step-main { display: flex; flex-direction: column; min-width: 0; }
+.step-title { font-weight: 600; }
+.step-formula { font-family: var(--font-num); font-size: var(--fs-sm); color: var(--muted); overflow-wrap: anywhere; }
+.step-result {
+  border: 0;
+  padding: 2px 4px;
+  font-family: var(--font-num);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  background: linear-gradient(transparent 55%, var(--step-hl, transparent) 55%);
+  cursor: default;
+}
+.step.final {
+  border-width: 3px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  box-shadow: var(--shadow);
+}
+.step.final .step-no { background: var(--ink); color: var(--bg); }
+.step.final .step-title { font-size: 1.1rem; }
+.step.final .step-formula { color: inherit; opacity: 0.75; }
+.step.final .step-result { font-size: 1.6rem; color: inherit; background: none; }
+.step.note { border-style: dashed; }
+
+.hl-yellow { --step-hl: var(--hl-yellow); }
+.hl-pink { --step-hl: var(--hl-pink); }
+.hl-blue { --step-hl: var(--hl-blue); }
+.hl-orange { --step-hl: var(--hl-orange); }
+.hl-green { --step-hl: var(--hl-green); }
+.hl-violet { --step-hl: var(--hl-violet); }
+.hl-gray { --step-hl: var(--hl-gray); }
+
+/* Tryb ćwiczenia: wyniki ukryte do kliknięcia */
+.steps-card.quiz .step-result { cursor: pointer; }
+.steps-card.quiz .step-result:not(.revealed) {
+  color: transparent;
+  background: repeating-linear-gradient(-45deg, var(--hl-gray) 0 6px, transparent 6px 12px);
+  border-radius: 6px;
+  position: relative;
+  min-width: 96px;
+}
+.steps-card.quiz .step-result:not(.revealed)::after {
+  content: "?";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+.steps-card.quiz .step.final .step-result:not(.revealed)::after { color: var(--primary-ink); }
+
+/* ---------- Wykres kaskadowy (koszt pracy → netto) ---------- */
+.waterfall { position: relative; }
+.wf-bars {
+  display: grid;
+  grid-template-columns: repeat(var(--wf-n, 6), minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+  height: 220px;
+  border-bottom: var(--line-w) solid var(--line);
+  border-bottom-width: max(var(--line-w), 2px);
+}
+.wf-col { position: relative; height: 100%; }
+.wf-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  min-height: 3px;
+  border: var(--line-w) solid var(--line);
+  border-radius: 6px;
+}
+.wf-bar.minus { border-style: dashed; }
+.wf-val {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wf-labels {
+  display: grid;
+  grid-template-columns: repeat(var(--wf-n, 6), minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 6px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+.wf-labels span:last-child { color: var(--ink); font-weight: 700; }
+.wf-note {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  max-width: 200px;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--hand);
+  transform: rotate(-4deg);
+  text-align: right;
+}
+
+/* ---------- Słupki skumulowane ---------- */
+.wedge-row { margin-bottom: var(--sp-4); }
+.wedge-row-head { display: flex; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.wedge-track { background: var(--surface-2); border-radius: var(--radius-sm); overflow: hidden; }
+.wedge-bar { display: flex; height: 40px; transition: width 220ms ease; }
+.wedge-seg { height: 100%; display: grid; place-items: center; color: var(--seg-ink); font-size: 11px; font-weight: 700; font-family: var(--font-num); overflow: hidden; white-space: nowrap; transition: width 220ms ease; }
+.seg-net { background: var(--c-net); }
+.seg-pit { background: var(--c-pit); }
+.seg-health { background: var(--c-health); }
+.seg-social { background: var(--c-social); }
+.seg-employer { background: var(--c-employer); }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-xs); color: var(--muted); margin-top: var(--sp-3); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1px solid var(--line-soft); }
+.legend-swatch.line { height: 4px; border: 0; border-radius: 2px; }
+.legend-swatch.dashed { background: repeating-linear-gradient(90deg, var(--c-fixed) 0 4px, transparent 4px 7px) !important; }
+
+/* ---------- Wykres liniowy SVG ---------- */
+.chart-box { position: relative; }
+.chart-svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.chart-svg .grid line { stroke: var(--grid); stroke-width: 1; }
+.chart-svg .axis line { stroke: var(--line); stroke-width: 1.5; }
+.chart-svg text { fill: var(--muted); font-size: 11px; font-family: var(--font-body); }
+.chart-svg .axis-title { font-size: 11px; font-weight: 600; }
+.chart-svg .series { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.chart-svg .s-revenue { stroke: var(--c-revenue); }
+.chart-svg .s-cost { stroke: var(--c-cost); }
+.chart-svg .s-fixed { stroke: var(--c-fixed); stroke-dasharray: 6 5; stroke-width: 2; }
+.chart-svg .s-annuity { stroke: var(--c-annuity); }
+.chart-svg .s-decreasing { stroke: var(--c-decreasing); }
+.chart-svg .area-profit { fill: var(--c-profit-area); }
+.chart-svg .area-loss { fill: var(--c-loss-area); }
+.chart-svg .marker { fill: var(--primary); stroke: var(--line); stroke-width: 2.5; }
+.chart-svg .marker-label { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.chart-svg .vline { stroke: var(--muted); stroke-dasharray: 3 4; stroke-width: 1.4; }
+.chart-svg .vline-label { fill: var(--muted); font-size: 11px; font-weight: 600; }
+.chart-svg .hover-line { stroke: var(--ink); stroke-width: 1; opacity: 0.5; pointer-events: none; }
+.chart-svg .hover-dot { stroke: var(--surface); stroke-width: 2; pointer-events: none; }
+.chart-svg .overlay { fill: transparent; cursor: crosshair; }
+
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--line-w) solid var(--line);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  min-width: 180px;
+  z-index: 5;
+}
+.chart-tooltip .tt-title { font-weight: 700; margin-bottom: 4px; }
+.chart-tooltip .tt-row { display: flex; justify-content: space-between; gap: var(--sp-3); }
+.chart-tooltip .tt-row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.chart-tooltip .tt-row b { font-family: var(--font-num); }
+
+/* ---------- Porównanie kredytów ---------- */
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-4); }
+.compare-card { min-width: 0; padding: var(--sp-4); }
+.compare-title { display: flex; align-items: center; gap: var(--sp-2); font-weight: 700; margin-bottom: var(--sp-3); flex-wrap: wrap; }
+.compare-card dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-3); margin: 0; font-size: var(--fs-sm); }
+.compare-card dt { color: var(--muted); }
+.compare-card dd { margin: 0; text-align: right; font-weight: 700; font-family: var(--font-num); white-space: nowrap; }
+.compare-card dt.full, .compare-card dd.big { grid-column: 1 / -1; text-align: left; }
+.compare-card dd.big { font-size: 1.5rem; margin: -4px 0 6px; }
+.compare-card.winner { background: var(--hl-yellow); }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; border: 1px solid var(--line); }
+.dot-annuity { background: var(--c-annuity); }
+.dot-decreasing { background: var(--c-decreasing); }
+
+/* ---------- Tabela JDG ---------- */
+.compare-table th.best, .compare-table td.best { background: var(--hl-yellow); }
+.compare-table td.best.strong { font-weight: 700; }
+.compare-table tbody tr:last-child td { border-bottom: 0; }
+.compare-table td:first-child { white-space: normal; min-width: 170px; }
+.compare-table th { white-space: normal; vertical-align: bottom; }
+.compare-table .cell-note { display: block; font-size: 10px; color: var(--muted); font-weight: 400; font-family: var(--font-body); }
+
+/* ---------- Panel porównania (przypięty wynik) ---------- */
+.pin-card { border-style: dashed; }
+.pin-card .card-head h2 { font-family: var(--font-hand); font-size: 1.6rem; color: var(--hand); }
+
+/* ---------- Ustawienia ---------- */
+.settings-toolbar { padding: var(--sp-4); margin-bottom: var(--sp-5); border: var(--line-w) solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.settings-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--sp-5); align-items: start; }
+.settings-form .card h2 { margin-bottom: var(--sp-4); }
+.settings-form .field { margin-bottom: var(--sp-4); }
+.settings-form .field-head { font-weight: 500; }
+.settings-form .input-wrap input { font-size: 1.1rem; text-align: left; }
+.file-btn { cursor: pointer; }
+
+@media (max-width: 640px) {
+  .card { padding: var(--sp-4); }
+  .settings-form { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 30px minmax(0, 1fr); }
+  .step-result { grid-column: 2; justify-self: start; }
+  .wf-note { display: none; }
+}
