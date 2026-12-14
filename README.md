@@ -1,5 +1,7 @@
 # BizCalc PL – kalkulatory finansowe i podatkowe
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [BizCalc na CappySoft.pl](https://cappysoft.pl/2026/11/17/bizcalc-pl/)
+
 Offline'owa aplikacja (HTML + CSS + czysty JavaScript, bez bibliotek i bez kompilacji) dla lekcji
 Biznesu i Zarządzania: wynagrodzenia (UoP / zlecenie / dzieło), próg rentowności, kredyty
 (raty równe i malejące), porównanie form opodatkowania JDG oraz panel stawek dla nauczyciela.
