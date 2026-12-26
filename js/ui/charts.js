@@ -37,7 +37,8 @@
         const width = (Math.max(0, b.total) / max) * 100;
         return `<div class="wedge-row">
             <div class="wedge-row-head"><span>${esc(b.title)}</span><span>${esc(b.totalLabel || '')}</span></div>
-            <div class="wedge-track"><div class="wedge-bar" style="width:${width.toFixed(3)}%">${segs}</div></div>
+            <div class="wedge-track" aria-hidden="true"><div class="wedge-bar" style="width:${width.toFixed(3)}%">${segs}</div></div>
+            <ul class="sr-only">${b.segments.map((s) => `<li>${esc(s.label)}: ${esc(s.display || '')} (${esc(fmt.percent(Math.max(0, s.value) / total, 1))})</li>`).join('')}</ul>
           </div>`;
       })
       .join('');
@@ -78,8 +79,9 @@
     const labels = items.map((it) => `<span>${esc(it.label)}</span>`).join('');
     container.innerHTML = `<div class="waterfall" style="--wf-n:${items.length}">
         ${note ? `<div class="wf-note" aria-hidden="true">${esc(note)}</div>` : ''}
-        <div class="wf-bars" style="margin-top:24px">${cols}</div>
-        <div class="wf-labels">${labels}</div>
+        <div class="wf-bars" aria-hidden="true" style="margin-top:24px">${cols}</div>
+        <ul class="sr-only">${items.map((it) => `<li>${esc(it.label)}: ${it.kind === 'minus' ? '−' : ''}${esc(it.display)}</li>`).join('')}</ul>
+        <div class="wf-labels" aria-hidden="true">${labels}</div>
       </div>`;
   }
 
@@ -209,7 +211,21 @@
       )
       .join('');
 
-    container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.ariaLabel || '')}" xmlns="${SVG_NS}">${parts.join(
+    // cappy-a11y v1: opis wykresu i te same wartości, które pokazuje kursor, dostępne strzałkami
+    const { t } = BizCalc.i18n;
+    const say = (x) => {
+      const i = o.tooltip(x);
+      return `${i.title}. ${i.rows.map((r) => `${r.label.trim()}: ${r.value}`).join(', ')}`;
+    };
+    let kx = o.xMin || 0;
+    const summary = [
+      o.ariaLabel || '',
+      ...o.series.map((s) => t('a11y.from', { name: s.label, a: o.yFormat(s.points[0][1]), b: o.yFormat(s.points[s.points.length - 1][1]) })),
+      ...(o.markers || []).map((m) => m.label),
+      t('a11y.keys'),
+    ].join('. ');
+
+    container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="slider" tabindex="0" aria-label="${esc(summary)}" aria-valuemin="${o.xMin || 0}" aria-valuemax="${o.xMax}" aria-valuenow="${kx}" aria-valuetext="${esc(say(kx))}" xmlns="${SVG_NS}">${parts.join(
       ''
     )}</svg><div class="chart-tooltip" hidden></div><div class="legend">${legend}</div>`;
 
@@ -228,6 +244,10 @@
 
     function move(evt) {
       const rect = svg.getBoundingClientRect();
+      show(evt, rect);
+    }
+
+    function show(evt, rect) {
       const vx = ((evt.clientX - rect.left) / rect.width) * W;
       let x = x0 + ((vx - pad.l) / pw) * (x1 - x0);
       x = Math.max(o.xMin || 0, Math.min(o.xMax, x));
@@ -268,6 +288,21 @@
     overlay.addEventListener('pointermove', move);
     overlay.addEventListener('pointerdown', move);
     overlay.addEventListener('pointerleave', hide);
+    svg.addEventListener('blur', hide);
+    svg.addEventListener('keydown', (e) => {
+      const lo = o.xMin || 0;
+      const span = o.xMax - lo;
+      const unit = o.xInteger ? Math.max(1, Math.round(span / 40)) : span / 40;
+      const next = { ArrowRight: kx + unit, ArrowUp: kx + unit, ArrowLeft: kx - unit, ArrowDown: kx - unit, PageUp: kx + 5 * unit, PageDown: kx - 5 * unit, Home: lo, End: o.xMax }[e.key];
+      if (e.key === 'Escape') hide();
+      if (next === undefined) return;
+      e.preventDefault();
+      kx = Math.max(lo, Math.min(o.xMax, next));
+      svg.setAttribute('aria-valuenow', String(kx));
+      svg.setAttribute('aria-valuetext', say(kx));
+      const rect = svg.getBoundingClientRect();
+      show({ clientX: rect.left + (sx(kx) / W) * rect.width }, rect);
+    });
   }
 
   /** Odczyt koloru ze zmiennej CSS (do legend/kropek). */

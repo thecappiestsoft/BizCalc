@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="BizCalc PL – kalkulatory finansowe i podatkowe na lekcje Biznesu i zarządzania">
   <title>BizCalc PL</title>
+  <meta name="cappy-a11y" content="v1">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <!-- Czcionki: online z Google Fonts; offline działają zamienniki systemowe (patrz css/fonts.css i README) -->
@@ -20,6 +21,7 @@
   <link rel="stylesheet" href="css/calculator.css">
   <link rel="stylesheet" href="css/skins/zeszyt.css">
   <link rel="stylesheet" href="css/skins/kasa.css">
+  <link rel="stylesheet" href="css/cappy-a11y.css">
 
   <!-- Motyw i skórka ustawiane przed renderem (bez mignięcia) -->
   <script>
@@ -36,6 +38,9 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Przejdź do treści</a>
+  <div id="a11y-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11y-alert" class="sr-only" role="alert"></div>
   <!-- ===================== NAGŁÓWEK ===================== -->
   <header class="app-header">
     <div class="container header-inner">
@@ -87,7 +92,7 @@
     </nav>
   </header>
 
-  <main class="container app-main">
+  <main class="container app-main" id="main" tabindex="-1">
 
     <!-- ===================== 1. PŁACE ===================== -->
     <section class="tab-panel" id="tab-salaries" role="tabpanel" aria-labelledby="tabbtn-salaries" hidden>
@@ -101,7 +106,7 @@
         <form class="panel calc-inputs" autocomplete="off" onsubmit="return false">
           <p class="panel-title" data-i18n="common.taskData">Dane do zadania</p>
 
-          <fieldset class="field">
+          <fieldset class="field" data-i18n-attr="aria-label:sal.contract">
             <legend class="field-head">
               <span data-i18n="sal.contract">Rodzaj umowy</span>
               <button type="button" class="help" data-tip="tip.contract" data-i18n-attr="aria-label:common.help">?</button>
@@ -133,18 +138,18 @@
           <fieldset class="field options">
             <legend class="field-head"><span data-i18n="sal.options">Co wiemy o pracowniku?</span></legend>
             <div class="check-list">
-              <label class="check" data-contracts="uop"><input type="checkbox" class="toggle" id="sal-commuter"><span class="check-text" data-i18n="sal.opt.commuter"></span>
-                <button type="button" class="help" data-tip="tip.kup" data-i18n-attr="aria-label:common.help">?</button></label>
-              <label class="check" data-contracts="uop zlecenie"><input type="checkbox" class="toggle" id="sal-pit2" checked><span class="check-text" data-i18n="sal.opt.pit2"></span>
-                <button type="button" class="help" data-tip="tip.pit2" data-i18n-attr="aria-label:common.help">?</button></label>
-              <label class="check" data-contracts="uop zlecenie"><input type="checkbox" class="toggle" id="sal-under26"><span class="check-text" data-i18n="sal.opt.under26"></span>
-                <button type="button" class="help" data-tip="tip.under26" data-i18n-attr="aria-label:common.help">?</button></label>
-              <label class="check" data-contracts="zlecenie"><input type="checkbox" class="toggle" id="sal-student"><span class="check-text" data-i18n="sal.opt.student"></span>
-                <button type="button" class="help" data-tip="tip.student" data-i18n-attr="aria-label:common.help">?</button></label>
-              <label class="check" data-contracts="zlecenie"><input type="checkbox" class="toggle" id="sal-sickness"><span class="check-text" data-i18n="sal.opt.sickness"></span>
-                <button type="button" class="help" data-tip="tip.sickness" data-i18n-attr="aria-label:common.help">?</button></label>
-              <label class="check" data-contracts="zlecenie dzielo"><input type="checkbox" class="toggle" id="sal-copyright"><span class="check-text" data-i18n="sal.opt.copyright"></span>
-                <button type="button" class="help" data-tip="tip.copyright" data-i18n-attr="aria-label:common.help">?</button></label>
+              <div class="check" data-contracts="uop"><label class="check-lab"><input type="checkbox" class="toggle" id="sal-commuter"><span class="check-text" data-i18n="sal.opt.commuter"></span></label>
+                <button type="button" class="help" data-tip="tip.kup" data-i18n-attr="aria-label:common.help">?</button></div>
+              <div class="check" data-contracts="uop zlecenie"><label class="check-lab"><input type="checkbox" class="toggle" id="sal-pit2" checked><span class="check-text" data-i18n="sal.opt.pit2"></span></label>
+                <button type="button" class="help" data-tip="tip.pit2" data-i18n-attr="aria-label:common.help">?</button></div>
+              <div class="check" data-contracts="uop zlecenie"><label class="check-lab"><input type="checkbox" class="toggle" id="sal-under26"><span class="check-text" data-i18n="sal.opt.under26"></span></label>
+                <button type="button" class="help" data-tip="tip.under26" data-i18n-attr="aria-label:common.help">?</button></div>
+              <div class="check" data-contracts="zlecenie"><label class="check-lab"><input type="checkbox" class="toggle" id="sal-student"><span class="check-text" data-i18n="sal.opt.student"></span></label>
+                <button type="button" class="help" data-tip="tip.student" data-i18n-attr="aria-label:common.help">?</button></div>
+              <div class="check" data-contracts="zlecenie"><label class="check-lab"><input type="checkbox" class="toggle" id="sal-sickness"><span class="check-text" data-i18n="sal.opt.sickness"></span></label>
+                <button type="button" class="help" data-tip="tip.sickness" data-i18n-attr="aria-label:common.help">?</button></div>
+              <div class="check" data-contracts="zlecenie dzielo"><label class="check-lab"><input type="checkbox" class="toggle" id="sal-copyright"><span class="check-text" data-i18n="sal.opt.copyright"></span></label>
+                <button type="button" class="help" data-tip="tip.copyright" data-i18n-attr="aria-label:common.help">?</button></div>
             </div>
           </fieldset>
         </form>
@@ -171,7 +176,7 @@
 
           <details class="card details-card">
             <summary><span data-i18n="sal.breakdown">Pełne rozbicie składek</span></summary>
-            <div class="table-wrap"><table class="data-table" data-breakdown></table></div>
+            <div class="table-wrap" role="region" tabindex="0" data-i18n-attr="aria-label:sal.breakdown"><table class="data-table" data-breakdown></table></div>
           </details>
 
           <div class="btn-row"><button type="button" class="btn btn-secondary" data-pin-btn></button></div>
@@ -321,7 +326,7 @@
           <div class="card">
             <div class="card-head wrap">
               <h2 data-i18n="loan.schedule">Harmonogram spłat</h2>
-              <div class="segmented" role="radiogroup">
+              <div class="segmented" role="radiogroup" data-i18n-attr="aria-label:loan.schedule">
                 <label><input type="radio" name="loan-view" value="annuity" checked><span data-i18n="loan.annuity">Raty równe</span></label>
                 <label><input type="radio" name="loan-view" value="decreasing"><span data-i18n="loan.decreasing">Raty malejące</span></label>
               </div>
@@ -330,7 +335,7 @@
                 <button type="button" class="btn btn-primary" data-action="csv" data-i18n="common.csv">Eksport CSV</button>
               </div>
             </div>
-            <div class="table-wrap tall"><table class="data-table sticky-head" data-schedule></table></div>
+            <div class="table-wrap tall" role="region" tabindex="0" data-i18n-attr="aria-label:loan.schedule"><table class="data-table sticky-head" data-schedule></table></div>
           </div>
         </div>
       </div>
@@ -372,7 +377,7 @@
             </div>
             <input type="range" class="slider" data-for="jdg-costs" min="0" max="300000" step="1000" value="30000" data-i18n-attr="aria-label:jdg.costs">
           </div>
-          <fieldset class="field">
+          <fieldset class="field" data-i18n-attr="aria-label:jdg.zusPreset">
             <legend class="field-head">
               <span data-i18n="jdg.zusPreset">Składki ZUS (społeczne)</span>
               <button type="button" class="help" data-tip="tip.zusSocial" data-i18n-attr="aria-label:common.help">?</button>
@@ -392,7 +397,7 @@
               <span class="unit" data-i18n="unit.plnMonth">PLN/mies.</span>
             </div>
           </fieldset>
-          <fieldset class="field">
+          <fieldset class="field" data-i18n-attr="aria-label:jdg.ryczaltRate">
             <legend class="field-head">
               <span data-i18n="jdg.ryczaltRate">Stawka ryczałtu</span>
               <button type="button" class="help" data-tip="tip.ryczaltRate" data-i18n-attr="aria-label:common.help">?</button>
@@ -411,7 +416,7 @@
                 <button type="button" class="btn btn-primary" data-action="csv" data-i18n="common.csv">Eksport CSV</button>
               </div>
             </div>
-            <div class="table-wrap"><table class="data-table compare-table" data-compare-table></table></div>
+            <div class="table-wrap" role="region" tabindex="0" data-i18n-attr="aria-label:jdg.comparison"><table class="data-table compare-table" data-compare-table></table></div>
           </div>
           <div class="card steps-card" data-steps></div>
           <div class="card">
@@ -438,7 +443,7 @@
           <button type="button" class="btn btn-secondary" data-action="export" data-i18n="set.export">Eksportuj JSON</button>
           <label class="btn btn-secondary file-btn">
             <span data-i18n="set.import">Importuj JSON</span>
-            <input type="file" accept="application/json,.json" data-action="import" hidden>
+            <input type="file" accept="application/json,.json" data-action="import" class="sr-only">
           </label>
           <button type="button" class="btn btn-danger" data-action="reset" data-i18n="set.reset">Przywróć domyślne stawki</button>
         </div>
@@ -447,15 +452,15 @@
 
       <form class="settings-form" data-settings-form autocomplete="off" onsubmit="return false"></form>
     </section>
+
+    <!-- Dymek podpowiedzi kontekstowych [?] -->
+    <div id="tooltip" class="tooltip-bubble" role="tooltip" hidden></div>
   </main>
 
   <!-- ===================== STOPKA ===================== -->
   <footer class="app-footer">
     <div class="container"><a href="https://cappysoft.pl" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">© 2026 CappySoft.pl</a></div>
   </footer>
-
-  <!-- Dymek podpowiedzi kontekstowych [?] -->
-  <div id="tooltip" class="tooltip-bubble" role="tooltip" hidden></div>
 
   <noscript><p class="container alert alert-error">BizCalc PL wymaga włączonej obsługi JavaScript.</p></noscript>
 
@@ -464,6 +469,7 @@
     Każdy plik rejestruje się w globalnej przestrzeni nazw window.BizCalc. Kolejność ma znaczenie.
   -->
   <!-- Rdzeń -->
+  <script src="js/cappy-a11y.js"></script>
   <script src="js/core/money.js"></script>
   <script src="js/core/defaultConfig.js"></script>
   <script src="js/core/utils.js"></script>

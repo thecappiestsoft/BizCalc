@@ -46,7 +46,7 @@
     'pin.diff': 'Różnica',
 
     /* ---------- Wykresy ---------- */
-    'chart.hoverHint': 'Najedź kursorem (lub dotknij) wykresu, aby zobaczyć wartości.',
+    'chart.hoverHint': 'Najedź kursorem na wykres (lub dotknij go), aby zobaczyć wartości. Z klawiatury: strzałki.',
     'chart.net': 'Netto (na rękę)',
     'chart.pit': 'Zaliczka PIT',
     'chart.health': 'Składka zdrowotna',
@@ -379,5 +379,17 @@
     'jdg.perMonth': '{amount}/mies.',
     'jdg.mark.threshold': 'próg {amount}',
     'cfg.averageWage': 'Przeciętne wynagrodzenie (znacznik na suwaku)',
+
+    /* cappy-a11y v1 */
+    'a11y.skip': 'Przejdź do treści',
+    'a11y.helpFor': 'Pokaż definicję: {name}',
+    'a11y.reveal': 'Odsłoń wynik: {name}',
+    'a11y.better': 'korzystniej',
+    'a11y.worse': 'mniej korzystnie',
+    'a11y.from': '{name}: od {a} do {b}',
+    'a11y.keys': 'Strzałki w lewo i w prawo pokazują wartości',
+    'a11y.errRange': 'Wpisz liczbę od {min} do {max}.',
+    'a11y.errText': 'To pole nie może być puste.',
+    'a11y.errList': 'Wpisz stawki w procentach, np. 3; 5,5; 12.',
   });
 })(typeof globalThis !== 'undefined' ? globalThis : window);

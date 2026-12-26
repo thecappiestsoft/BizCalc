@@ -11,7 +11,7 @@
   'use strict';
   const BizCalc = (root.BizCalc = root.BizCalc || {});
   const STORAGE_KEY = 'bizcalc.quiz';
-  const containers = new Set();
+  const containers = new Map(); // element → ostatnie kroki (cappy-a11y v1: tryb ćwiczenia rysuje je od nowa)
   let quiz = false;
 
   try {
@@ -27,17 +27,12 @@
     } catch (e) {
       /* ignoruj */
     }
-    containers.forEach((c) => {
-      c.classList.toggle('quiz', quiz);
-      c.querySelectorAll('.step-result').forEach((r) => r.classList.remove('revealed'));
-      const btn = c.querySelector('[data-quiz-toggle]');
-      if (btn) syncButton(btn);
-    });
+    containers.forEach((args, c) => keepFocus(c, () => render(c, args[0], args[1])));
   }
 
   function syncButton(btn) {
     const { t } = BizCalc.i18n;
-    btn.setAttribute('aria-pressed', String(quiz));
+    btn.setAttribute('data-pressed', String(quiz)); // stan mówi sama nazwa przycisku
     btn.textContent = quiz ? t('steps.quizOff') : t('steps.quizOn');
   }
 
@@ -50,7 +45,7 @@
     const { t } = BizCalc.i18n;
     const esc = BizCalc.utils.escapeHtml;
     if (!containers.has(container)) {
-      containers.add(container);
+      containers.set(container, []);
       container.addEventListener('click', (e) => {
         if (e.target.closest('[data-quiz-toggle]')) {
           setQuiz(!quiz);
@@ -59,10 +54,13 @@
         const res = e.target.closest('.step-result');
         if (res && quiz) {
           res.classList.add('revealed');
-          res.setAttribute('aria-label', res.dataset.value);
+          res.removeAttribute('aria-label');
+          res.innerHTML = esc(res.dataset.value);
+          announce(res.dataset.value);
         }
       });
     }
+    containers.set(container, [steps, titleKey]);
     container.classList.toggle('quiz', quiz);
     let n = 0;
     const items = steps
@@ -72,7 +70,11 @@
         return `<li class="${cls}">
           <span class="step-no" aria-hidden="true">${no}</span>
           <span class="step-main"><span class="step-title">${esc(s.title)}</span>${s.formula ? `<span class="step-formula">${esc(s.formula)}</span>` : ''}</span>
-          <button type="button" class="step-result" data-value="${esc(s.result)}" aria-label="${esc(quiz ? t('steps.reveal') : s.result)}">${esc(s.result)}</button>
+          ${
+            quiz
+              ? `<button type="button" class="step-result" data-value="${esc(s.result)}" title="${esc(t('steps.reveal'))}" aria-label="${esc(t('a11y.reveal', { name: s.title }))}"></button>`
+              : `<span class="step-result" data-value="${esc(s.result)}">${esc(s.result)}</span>`
+          }
         </li>`;
       })
       .join('');

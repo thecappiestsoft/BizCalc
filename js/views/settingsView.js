@@ -151,6 +151,8 @@
           input.value = String(v);
       }
       input.closest('.input-wrap').classList.remove('is-invalid');
+      input.removeAttribute('aria-invalid');
+      BizCalc.inputs.showError(input, '');
     });
   }
 
@@ -180,6 +182,9 @@
       }
       input.closest('.input-wrap').classList.toggle('is-invalid', !ok);
       input.setAttribute('aria-invalid', String(!ok));
+      const { t, fmt } = BizCalc.i18n;
+      const why = type === 'text' ? t('a11y.errText') : type === 'list' ? t('a11y.errList') : t('a11y.errRange', { min: 0, max: fmt.number(type === 'percent' ? 100 : 100000000) });
+      BizCalc.inputs.showError(input, ok ? '' : why);
       if (ok) setPath(cfg, input.dataset.path, value);
       else valid = false;
     });
@@ -190,6 +195,7 @@
     clearTimeout(statusTimer);
     el.status.textContent = BizCalc.i18n.t(key, params);
     el.status.className = `status ${ok ? 'ok' : 'err'}`;
+    if (!ok) return; // cappy-a11y v1: opis błędu nie znika sam
     statusTimer = setTimeout(() => {
       el.status.textContent = '';
     }, 6000);
@@ -197,7 +203,11 @@
 
   function save() {
     const cfg = readForm();
-    if (!cfg) return setStatus('set.msg.invalid', false), false;
+    if (!cfg) {
+      setStatus('set.msg.invalid', false);
+      el.form.querySelector('[aria-invalid="true"]').focus();
+      return false;
+    }
     BizCalc.config.set(cfg);
     populate();
     setStatus('set.msg.saved', true);
@@ -231,7 +241,8 @@
     if (!resetArmed) {
       el.reset.classList.add('confirming');
       el.reset.textContent = t('set.resetConfirm');
-      resetArmed = setTimeout(disarm, 4000);
+      announce(t('set.resetConfirm'));
+      resetArmed = setTimeout(disarm, 20000); // cappy-a11y v1: 2.2.1 – co najmniej 20 s na potwierdzenie
       return;
     }
     disarm();

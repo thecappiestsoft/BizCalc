@@ -183,14 +183,14 @@
     const body = s.rows
       .map(
         (r) =>
-          `<tr><td>${r.month}</td><td class="num">${fmt.money(r.paymentGr)}</td><td class="num">${fmt.money(r.principalGr)}</td><td class="num">${fmt.money(
+          `<tr><td role="rowheader">${r.month}</td><td class="num">${fmt.money(r.paymentGr)}</td><td class="num">${fmt.money(r.principalGr)}</td><td class="num">${fmt.money(
             r.interestGr
           )}</td><td class="num">${fmt.money(r.balanceGr)}</td></tr>`
       )
       .join('');
     el.schedule.innerHTML = `
       <thead><tr>
-        <th>${esc(t('loan.col.no'))}</th><th class="num">${esc(t('loan.col.payment'))}</th><th class="num">${esc(t('loan.col.principal'))}</th>
+        <th scope="col">${esc(t('loan.col.no'))}</th><th class="num">${esc(t('loan.col.payment'))}</th><th class="num">${esc(t('loan.col.principal'))}</th>
         <th class="num">${esc(t('loan.col.interest'))}</th><th class="num">${esc(t('loan.col.balance'))}</th>
       </tr></thead>
       <tbody>${body}</tbody>
@@ -223,6 +223,7 @@
   function flash(btn, ok) {
     const { t } = BizCalc.i18n;
     btn.textContent = ok ? t('common.copied') : t('common.copyFailed');
+    announce(btn.textContent, !ok);
     setTimeout(() => (btn.textContent = t('common.copy')), 1600);
   }
 

@@ -38,7 +38,7 @@
     const btn = document.getElementById('themeToggle');
     if (!btn) return;
     const dark = get() === 'dark';
-    btn.setAttribute('aria-pressed', String(dark));
+    btn.setAttribute('data-pressed', String(dark)); // cappy-a11y v1: stan mówi sama nazwa („Włącz tryb jasny”)
     btn.setAttribute('data-i18n-attr', `aria-label:${dark ? 'theme.toLight' : 'theme.toDark'};title:${dark ? 'theme.toLight' : 'theme.toDark'}`);
     if (BizCalc.i18n) {
       const label = BizCalc.i18n.t(dark ? 'theme.toLight' : 'theme.toDark');
