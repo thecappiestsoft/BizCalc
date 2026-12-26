@@ -87,11 +87,16 @@
     BizCalc.skin.init();
     BizCalc.tooltips.init();
     updateYearBadge();
+    document.querySelector('.skip-link').addEventListener('click', (e) => {
+      e.preventDefault(); // adres (#...) jest zajęty przez zakładki
+      document.getElementById('main').focus();
+    });
 
     views().forEach((v) => v.init());
     initTabs();
 
     BizCalc.i18n.onChange(() => {
+      ['a11y-polite', 'a11y-alert'].forEach((id) => (document.getElementById(id).textContent = ''));
       updateLangButtons();
       updateYearBadge();
       BizCalc.inputs.labelSteppers();

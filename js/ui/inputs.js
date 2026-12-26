@@ -38,7 +38,46 @@
     const wrap = input.closest('.input-wrap');
     if (wrap) wrap.classList.toggle('is-invalid', bad);
     input.setAttribute('aria-invalid', String(bad));
+    showError(input, bad ? BizCalc.i18n.t('a11y.errRange', { min: BizCalc.i18n.fmt.number(min), max: BizCalc.i18n.fmt.number(max) }) : '');
     return !bad;
+  }
+
+  /** cappy-a11y v1: opis błędu tekstem pod polem, połączony z polem (3.3.1). */
+  function showError(input, text) {
+    const id = `${input.id}-err`;
+    let p = document.getElementById(id);
+    if (!text) {
+      if (p) p.remove();
+      input.removeAttribute('aria-describedby');
+      return;
+    }
+    if (!p) {
+      p = document.createElement('p');
+      p.id = id;
+      p.className = 'a11y-err';
+      (input.closest('.amount') || input.closest('.input-wrap')).after(p);
+    }
+    p.textContent = text;
+    input.setAttribute('aria-describedby', id);
+  }
+
+  /** cappy-a11y v1: po zmianie danych czytnik słyszy najważniejszy wynik (po krótkiej przerwie, żeby nie czytać w trakcie pisania). */
+  let sayTimer = null;
+  function sayResult(rootEl, first) {
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => {
+      const panel = rootEl.closest('.tab-panel');
+      const txt = (n) => (n ? n.textContent.trim() : '');
+      const parts = [];
+      const kpi = panel.querySelector('.kpi.primary');
+      const cards = panel.querySelectorAll('.compare-card');
+      const fin = panel.querySelector('.step.final');
+      if (kpi) parts.push(`${txt(kpi.querySelector('.kpi-label')).replace(/\s*\?$/, '')}: ${txt(kpi.querySelector('.kpi-value'))}`);
+      else if (cards.length) cards.forEach((c) => parts.push(`${txt(c.querySelector('.compare-title').firstElementChild ? c.querySelector('.compare-title').childNodes[1] : c.querySelector('.compare-title'))}: ${txt(c.querySelector('dd.big'))}`));
+      else if (fin) parts.push(`${txt(fin.querySelector('.step-title'))}: ${fin.querySelector('.step-result').dataset.value}`);
+      const err = panel.querySelector('[data-error]:not([hidden])');
+      if (!err) announce([first, ...parts].filter(Boolean).join('. '));
+    }, 700);
   }
 
   function rangeFor(input) {
@@ -73,7 +112,8 @@
     (scope || document).querySelectorAll('.step-btn[data-step]').forEach((btn) => {
       const step = Number(btn.dataset.step);
       const label = t(step < 0 ? 'common.decreaseBy' : 'common.increaseBy', { n: fmt.number(Math.abs(step), Math.abs(step) % 1 ? 2 : 0) });
-      btn.setAttribute('aria-label', label);
+      const field = document.querySelector(`label[for="${btn.dataset.stepFor}"]`);
+      btn.setAttribute('aria-label', field ? `${label}: ${field.textContent.trim()}` : label);
       btn.setAttribute('title', label);
     });
   }
@@ -107,7 +147,13 @@
    * @param {Function} callback
    */
   function watch(rootEl, callback) {
-    const run = BizCalc.utils.debounce(callback, DEBOUNCE_MS);
+    let first = '';
+    const run = BizCalc.utils.debounce(() => {
+      keepFocus(document.getElementById('main'), callback); // cappy-a11y v1: wyniki rysują się od nowa, fokus zostaje
+      sayResult(rootEl, first);
+      first = '';
+    }, DEBOUNCE_MS);
+    const spoken = (input) => `${input.value} ${(input.parentElement.querySelector('.unit') || {}).textContent || ''}`.trim();
     rootEl.addEventListener('input', (e) => {
       const el = e.target;
       if (el.matches('input[type="range"][data-for]')) {
@@ -134,15 +180,17 @@
         const { min, max } = limits(input);
         const next = BizCalc.utils.clamp(readNumber(input) + Number(stepBtn.dataset.step), min, max);
         setValue(input, next);
+        first = spoken(input);
         run();
       } else if (mark) {
         const input = document.getElementById(mark.parentElement.dataset.marksFor);
         setValue(input, Number(mark.dataset.value));
+        first = spoken(input);
         run();
       }
     });
     labelSteppers(rootEl);
   }
 
-  BizCalc.inputs = { watch, readNumber, setValue, validate, syncRange, setMarks, labelSteppers };
+  BizCalc.inputs = { watch, readNumber, setValue, validate, syncRange, setMarks, labelSteppers, showError };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

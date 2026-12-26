@@ -161,12 +161,12 @@
             return `<td class="num ${best} ${def.cls && def.cls.includes('strong') ? 'strong' : ''}">${esc(txt)}${note}</td>`;
           })
           .join('');
-        return `<tr class="${def.cls && def.cls.includes('total') ? 'total' : ''}"><td><span class="label-cell">${esc(t(def.key))}${
+        return `<tr class="${def.cls && def.cls.includes('total') ? 'total' : ''}"><td role="rowheader"><span class="label-cell">${esc(t(def.key))}${
           def.tip ? helpBtn(def.tip) : ''
         }</span></td>${cells}</tr>`;
       })
       .join('');
-    el.table.innerHTML = `<thead><tr><th>${esc(t('table.item'))}</th>${head}</tr></thead><tbody>${body}</tbody>`;
+    el.table.innerHTML = `<thead><tr><th scope="col">${esc(t('table.item'))}</th>${head}</tr></thead><tbody>${body}</tbody>`;
   }
 
   /** Rozwiązanie krok po kroku (zeszyt) / paragon (kasa). */
@@ -256,6 +256,7 @@
       .join('\n');
     BizCalc.utils.copyText(text).then((ok) => {
       btn.textContent = ok ? t('common.copied') : t('common.copyFailed');
+      announce(btn.textContent, !ok);
       setTimeout(() => (btn.textContent = t('common.copy')), 1600);
     });
   }

@@ -46,7 +46,7 @@
     'pin.diff': 'Difference',
 
     /* ---------- Charts ---------- */
-    'chart.hoverHint': 'Hover over (or tap) the chart to see the values.',
+    'chart.hoverHint': 'Hover over (or tap) the chart to see the values. Keyboard: arrow keys.',
     'chart.net': 'Net (take-home)',
     'chart.pit': 'Income tax advance',
     'chart.health': 'Health contribution',
@@ -377,5 +377,17 @@
     'jdg.perMonth': '{amount}/mo.',
     'jdg.mark.threshold': 'threshold {amount}',
     'cfg.averageWage': 'Average wage (slider marker)',
+
+    /* cappy-a11y v1 */
+    'a11y.skip': 'Skip to content',
+    'a11y.helpFor': 'Show definition: {name}',
+    'a11y.reveal': 'Reveal the result: {name}',
+    'a11y.better': 'better',
+    'a11y.worse': 'worse',
+    'a11y.from': '{name}: from {a} to {b}',
+    'a11y.keys': 'Left and right arrow keys show the values',
+    'a11y.errRange': 'Enter a number from {min} to {max}.',
+    'a11y.errText': 'This field cannot be empty.',
+    'a11y.errList': 'Enter the rates in percent, e.g. 3; 5.5; 12.',
   });
 })(typeof globalThis !== 'undefined' ? globalThis : window);

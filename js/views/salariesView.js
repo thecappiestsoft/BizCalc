@@ -202,12 +202,12 @@
     const inp = last.input;
     const pct = (v) => fmt.percent(v, 2);
     const row = (label, rate, value, cls, tip) =>
-      `<tr class="${cls || ''}"><td><span class="label-cell">${esc(label)}${tip ? helpBtn(tip) : ''}</span></td><td class="num">${esc(
+      `<tr class="${cls || ''}"><td role="rowheader"><span class="label-cell">${esc(label)}${tip ? helpBtn(tip) : ''}</span></td><td class="num">${esc(
         rate || ''
       )}</td><td class="num">${esc(value)}</td></tr>`;
 
     const out = [];
-    out.push(`<thead><tr><th>${esc(t('table.item'))}</th><th class="num">${esc(t('table.rate'))}</th><th class="num">${esc(t('table.amount'))}</th></tr></thead><tbody>`);
+    out.push(`<thead><tr><th scope="col">${esc(t('table.item'))}</th><th class="num">${esc(t('table.rate'))}</th><th class="num">${esc(t('table.amount'))}</th></tr></thead><tbody>`);
     out.push(`<tr class="group"><td colspan="3">${esc(t('sal.grp.employee'))}</td></tr>`);
     out.push(row(t('sal.row.gross'), '', fmt.money(r.grossGr), 'total', 'tip.gross'));
 

@@ -136,7 +136,7 @@
   --accent-soft: rgba(156, 201, 245, 0.25);
   --hand: #f6e27f;
 
-  --hl-yellow: rgba(246, 226, 127, 0.38);
+  --hl-yellow: rgba(246, 226, 127, 0.2); /* cappy-a11y v1: kontrast napisów */
   --hl-pink: rgba(244, 166, 184, 0.35);
   --hl-blue: rgba(156, 201, 245, 0.32);
   --hl-orange: rgba(255, 196, 120, 0.32);
@@ -213,7 +213,7 @@
   --accent: #f29a4a;
   --accent-ink: #1d2024;
   --accent-soft: #fde3c8;
-  --hand: #b85a16;
+  --hand: #8a3c08; /* cappy-a11y v1: kontrast */
 
   --key: #ece6d8;
   --key-ink: #1d2024;
@@ -241,8 +241,8 @@
   --logo: #2a2e33;
   --logo-ink: #f29a4a;
 
-  --c-net: #5e8a55;
-  --c-pit: #c8553d;
+  --c-net: #4b7543;
+  --c-pit: #b34730;
   --c-health: #e0a93b;
   --c-social: #4c6fa8;
   --c-employer: #7a5ba6;

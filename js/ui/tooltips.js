@@ -46,6 +46,19 @@
     activeBtn = btn;
     btn.setAttribute('aria-expanded', 'true');
     btn.setAttribute('aria-describedby', 'tooltip');
+    announce(bubble.textContent);
+  }
+
+  /** cappy-a11y v1: każdy przycisk [?] mówi, czego dotyczy. */
+  function label(all) {
+    document.querySelectorAll(all ? '.help[data-tip]' : '.help[data-tip]:not([data-a11y])').forEach((btn) => {
+      const box = btn.closest('.check, .field-head, .kpi-label, .label-cell, .compare-title, h2');
+      if (!box) return;
+      const c = box.cloneNode(true);
+      c.querySelectorAll('.help, .badge').forEach((x) => x.remove());
+      btn.setAttribute('aria-label', BizCalc.i18n.t('a11y.helpFor', { name: c.textContent.trim().replace(/\s+/g, ' ') }));
+      btn.setAttribute('data-a11y', '');
+    });
   }
 
   function init() {
@@ -66,6 +79,9 @@
     root.addEventListener('resize', close);
     root.addEventListener('scroll', close, true);
     BizCalc.i18n.onChange(close);
+    BizCalc.i18n.onChange(() => label(true));
+    label(true);
+    new MutationObserver(() => label(false)).observe(document.getElementById('main'), { childList: true, subtree: true });
   }
 
   BizCalc.tooltips = { init, close };

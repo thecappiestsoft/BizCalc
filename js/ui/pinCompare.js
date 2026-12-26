@@ -53,7 +53,7 @@
     function renderButton() {
       const { t } = BizCalc.i18n;
       button.textContent = pinned ? t('pin.unpin') : t('pin.pin');
-      button.setAttribute('aria-pressed', String(!!pinned));
+      button.setAttribute('data-pressed', String(!!pinned)); // stan mówi sama nazwa przycisku
       button.disabled = !current && !pinned;
     }
 
@@ -72,20 +72,22 @@
           const pv = p ? p.value : null;
           const diff = formatDiff(m.type, m.value, pv);
           let cls = '';
+          let note = '';
           if (diff.sign !== 0 && m.better) {
             const good = (m.better === 'higher' && diff.sign > 0) || (m.better === 'lower' && diff.sign < 0);
             cls = good ? 'diff-pos' : 'diff-neg';
+            note = `${good ? ' <span aria-hidden="true">✓</span>' : ''}<span class="sr-only"> (${esc(t(good ? 'a11y.better' : 'a11y.worse'))})</span>`;
           }
-          return `<tr><td>${esc(t(m.key))}</td><td class="num">${esc(formatValue(m.type, pv))}</td><td class="num">${esc(
+          return `<tr><td role="rowheader">${esc(t(m.key))}</td><td class="num">${esc(formatValue(m.type, pv))}</td><td class="num">${esc(
             formatValue(m.type, m.value)
-          )}</td><td class="num ${cls}">${esc(diff.text)}</td></tr>`;
+          )}</td><td class="num ${cls}">${esc(diff.text)}${note}</td></tr>`;
         })
         .join('');
       panel.innerHTML = `
         <div class="card-head"><h2>${esc(t('pin.title'))}</h2></div>
         <p class="hint" style="margin:0 0 12px">${esc(t('pin.hint'))}</p>
-        <div class="table-wrap"><table class="data-table">
-          <thead><tr><th>${esc(t('pin.item'))}</th><th class="num">${esc(t('pin.pinned'))}</th><th class="num">${esc(
+        <div class="table-wrap" role="region" tabindex="0" aria-label="${esc(t('pin.title'))}"><table class="data-table">
+          <thead><tr><th scope="col">${esc(t('pin.item'))}</th><th class="num">${esc(t('pin.pinned'))}</th><th class="num">${esc(
             t('pin.current')
           )}</th><th class="num">${esc(t('pin.diff'))}</th></tr></thead>
           <tbody>${rows}</tbody>
