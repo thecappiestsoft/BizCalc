@@ -21,7 +21,9 @@ let html = read('index.html');
 
 // 1. Arkusze CSS (tylko lokalne ścieżki)
 html = html.replace(/<link rel="stylesheet" href="((?!https?:)[^"]+\.css)">/g, (_, href) => {
-  const css = read(href).replace(/<\/style/gi, '<\\/style');
+  const css = read(href).replace(/<\/style/gi, '<\\/style')
+    // kroje pisma jako data:, żeby jeden plik działał bez sieci
+    .replace(/url\((?:\.\.\/)?(fonts\/[\w.-]+\.woff2)\)/g, (_, f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, f)).toString('base64')})`);
   return `<style data-source="${href}">\n${css}\n</style>`;
 });
 

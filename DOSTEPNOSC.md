@@ -18,6 +18,7 @@ Błędy WCAG w axe przed i po poprawkach: 149 → 0. Liczone łącznie na wszyst
 - [x] Wykresy mają opis i wartości w tekście (1.1.1)
 - [x] Błędne pole ma opis błędu pod spodem i jest z nim połączone (3.3.1)
 - [x] Najważniejszy wynik jest ogłaszany po zmianie danych (4.1.3)
+- [x] Kroje pisma są w repozytorium (`fonts/`, licencja OFL), strona nie łączy się z Google Fonts
 
 ## Do zrobienia
 
@@ -25,7 +26,6 @@ Błędy WCAG w axe przed i po poprawkach: 149 → 0. Liczone łącznie na wszyst
 
 ## Znane ograniczenia
 
-- Kroje pisma są pobierane z Google Fonts, tak jak wcześniej. Bez sieci działają kroje systemowe. Przeniesienie ich do repozytorium to osobna decyzja.
 - Szerokie tabele przewijają się we własnej ramce, także klawiaturą.
 
 ## Zgłaszanie problemów
