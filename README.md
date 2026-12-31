@@ -164,3 +164,9 @@ Offline vanilla-JS calculators for Polish payroll, break-even, loans and sole-tr
 with a PL/EN UI, light/dark theme and a teacher settings panel (localStorage + JSON import/export).
 Open `index.html` directly; run `npm test` for the unit tests. Business logic lives in `js/calc/`
 (pure functions, amounts in grosze), UI in `js/views/` and `js/ui/`, translations in `js/i18n/`.
+
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/BizCalc/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
